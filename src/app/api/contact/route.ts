@@ -1,92 +1,99 @@
-import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
-import { createClient } from '@/lib/supabase/server';
+import { NextRequest, NextResponse } from 'next/server';
+import { addMessage } from '@/lib/storage';
+import { Resend } from 'resend';
 
-export async function POST(request: Request) {
+const resendApiKey = process.env.RESEND_API_KEY;
+const resend = resendApiKey ? new Resend(resendApiKey) : null;
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'tajulshahin96@gmail.com';
+const SENDER_EMAIL = process.env.SENDER_EMAIL || 'Tajul Shahin <onboarding@resend.dev>';
+
+export async function POST(req: NextRequest) {
   try {
-    const formData = await request.formData();
-    const firstName = formData.get('firstName')?.toString().trim() || '';
-    const lastName = formData.get('lastName')?.toString().trim() || '';
-    const email = formData.get('email')?.toString().trim() || '';
-    const service = formData.get('service')?.toString().trim() || '';
-    const message = formData.get('message')?.toString().trim() || '';
+    const body = await req.json();
+    const { name, email, phone, service, budget, message, subject } = body;
 
-    if (!firstName || !lastName || !email || !service || !message) {
+    if (!name || !email || !message) {
       return NextResponse.json(
-        { error: 'All fields are required.' },
+        { success: false, message: 'Name, email, and message are required.' },
         { status: 400 }
       );
     }
 
-    if (
-      process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    ) {
-      const supabase = await createClient();
-      const { error: dbError } = await supabase.from('contact_messages').insert([
-        {
-          first_name: firstName,
-          last_name: lastName,
-          email,
-          service,
-          message,
-        },
-      ]);
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return NextResponse.json(
+        { success: false, message: 'Please provide a valid email address.' },
+        { status: 400 }
+      );
+    }
 
-      if (dbError) {
-        console.error('Supabase Error:', dbError);
-        return NextResponse.json(
-          { error: 'Failed to save message to database.' },
-          { status: 500 }
-        );
+    // Save to storage (Neon DB + local file fallback)
+    const saved = await addMessage({
+      name,
+      email,
+      phone,
+      service,
+      budget,
+      message,
+      subject,
+    });
+
+    // Try sending email alert via Resend (async, non-blocking)
+    if (resend) {
+      try {
+        await resend.emails.send({
+          from: SENDER_EMAIL,
+          to: ADMIN_EMAIL,
+          replyTo: email,
+          subject: `🚀 New Strategy Call Booking: ${name} [${service || 'Digital Marketing'}]`,
+          html: `
+            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
+              <div style="background: linear-gradient(135deg, #2563eb, #4f46e5); padding: 20px; border-radius: 8px; color: #ffffff;">
+                <h2 style="margin: 0; font-size: 20px;">New Client Inquiry — Tajul Shahin</h2>
+                <p style="margin: 6px 0 0; opacity: 0.9; font-size: 13px;">High-value lead received through portfolio website</p>
+              </div>
+              <div style="padding: 20px 0; border-bottom: 1px solid #e2e8f0; line-height: 1.6;">
+                <p style="margin: 6px 0;"><strong>Client Name:</strong> ${name}</p>
+                <p style="margin: 6px 0;"><strong>Client Email:</strong> <a href="mailto:${email}" style="color: #2563eb;">${email}</a></p>
+                <p style="margin: 6px 0;"><strong>WhatsApp / Phone:</strong> ${phone || 'Not provided'}</p>
+                <p style="margin: 6px 0;"><strong>Interested Service:</strong> ${service || 'General'}</p>
+                <p style="margin: 6px 0;"><strong>Ad Budget:</strong> ${budget || 'Flexible'}</p>
+              </div>
+              <div style="padding: 20px 0;">
+                <h4 style="margin: 0 0 10px; color: #0f172a;">Message / Growth Goals:</h4>
+                <div style="padding: 16px; background-color: #f8fafc; border-left: 4px solid #2563eb; border-radius: 4px; color: #334155; line-height: 1.6; white-space: pre-wrap;">${message}</div>
+              </div>
+              ${
+                phone
+                  ? `<div style="text-align: center; margin-top: 20px;">
+                      <a href="https://wa.me/${phone.replace(/[^0-9]/g, '')}" style="display: inline-block; background-color: #10b981; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold;">Chat With Lead on WhatsApp</a>
+                    </div>`
+                  : ''
+              }
+            </div>
+          `,
+        });
+      } catch (emailErr) {
+        console.warn('Resend email dispatch error:', emailErr);
       }
     }
 
-    if (process.env.EMAIL_USER && process.env.EMAIL_APP_PASSWORD) {
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-          user: process.env.EMAIL_USER,
-          pass: process.env.EMAIL_APP_PASSWORD,
-        },
-      });
+    // Build direct WhatsApp link for the user
+    const waText = encodeURIComponent(
+      `Hello Tajul! My name is ${name}. I just submitted an inquiry on your website regarding "${service || 'Growth Marketing'}". Ad budget: ${budget || 'To discuss'}. Let's connect!`
+    );
+    const whatsappRedirect = `https://wa.me/8801629105607?text=${waText}`;
 
-      const adminEmail = process.env.EMAIL_USER;
-
-      await transporter.sendMail({
-        from: `"Portfolio Contact" <${process.env.EMAIL_USER}>`,
-        to: adminEmail,
-        subject: `New Contact Form Submission: ${service}`,
-        html: `
-          <div style="font-family:sans-serif">
-            <h2>New message from ${firstName} ${lastName}</h2>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Service:</strong> ${service}</p>
-            <p><strong>Message:</strong></p>
-            <p>${message}</p>
-          </div>
-        `,
-      });
-
-      await transporter.sendMail({
-        from: `"Tajul Shahin" <${process.env.EMAIL_USER}>`,
-        to: email,
-        subject: 'We received your message!',
-        html: `
-          <div style="font-family:sans-serif">
-            <h2>Hi ${firstName},</h2>
-            <p>Thank you for contacting us.</p>
-            <p>We received your message and will reply soon.</p>
-          </div>
-        `,
-      });
-    }
-
-    return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error('Contact API Error:', error);
+    return NextResponse.json({
+      success: true,
+      message: `Thank you, ${name}! Your growth strategy inquiry has been received. Tajul Shahin will review your goals and reach out promptly.`,
+      whatsappRedirect,
+      leadId: saved.id,
+    });
+  } catch (error: any) {
+    console.error('Contact API error:', error);
     return NextResponse.json(
-      { error: 'An unexpected error occurred.' },
+      { success: false, message: 'Server error processing inquiry.' },
       { status: 500 }
     );
   }
