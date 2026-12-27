@@ -113,7 +113,7 @@ export default function LandingPageDesignBangladeshPage() {
         {
           question: "How much does landing page design cost in Bangladesh?",
           answer:
-            "A complete one-time Website & Tracking Sprint — landing page, COD order form, CAPI tracking and ad account audit — is published at $199. Monthly growth packages that also include ads management and video creatives start at $249/month. Local payment via bKash, Nagad and bank transfer is accepted.",
+            "Website development is one-time: Landing Page Starter $200, Professional Business Website $467, Advanced E-Commerce Solution $667, and Enterprise & Custom Web Application $1,000. Domain, hosting, VPS/server, database, third-party services and premium plugins are paid separately by the client.",
         },
         {
           question: "How fast can my landing page be live?",

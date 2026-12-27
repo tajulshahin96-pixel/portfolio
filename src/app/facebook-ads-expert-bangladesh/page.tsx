@@ -114,7 +114,7 @@ export default function FacebookAdsExpertBangladeshPage() {
         {
           question: "How much does a Facebook ads expert in Bangladesh cost?",
           answer:
-            "My published packages start at $249/month for a landing page plus Meta ads starter bundle, with complete e-commerce growth management at $449/month. Ad spend itself is paid directly from your card to Meta. Local payment via bKash, Nagad and bank transfer is accepted, as well as international payment for global clients.",
+            "Standard Ads Management is priced based on your actual advertising spend (paid according to the applicable USD exchange rate, no fixed monthly management fee), and Premium Complete Marketing Management is $167/month. The advertising budget itself is separate and paid directly to Meta.",
         },
         {
           question: "Do you work with f-commerce pages that have no website?",
