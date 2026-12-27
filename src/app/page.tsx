@@ -1,65 +1,150 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import LiveClientWork from "@/components/LiveClientWork";
-import { SiteContent, CaseStudyItem, defaultSiteContent } from "@/lib/types";
+import { SiteContent, CaseStudyItem, defaultSiteContent, resolveCaseImage } from "@/lib/types";
 import {
-  TrendingUp,
-  Target,
-  BarChart3,
-  Search,
-  CheckCircle2,
   ArrowRight,
-  Phone,
+  ArrowUpRight,
+  BarChart3,
+  CheckCircle2,
+  ChevronDown,
+  FileCode,
   Mail,
   MapPin,
-  Star,
-  ChevronRight,
-  ShieldCheck,
-  Zap,
-  DollarSign,
-  Layers,
-  Sparkles,
-  Menu,
-  X,
   MessageSquare,
-  Video,
-  FileCode,
+  Phone,
+  Radar,
+  ShieldCheck,
   SlidersHorizontal,
-  Building2,
-  ExternalLink,
+  Sparkles,
+  Star,
+  Target,
+  TrendingUp,
+  Video,
+  X,
+  Zap,
 } from "lucide-react";
 
+const services = [
+  {
+    icon: Target,
+    tint: "bg-blue-50 text-blue-600",
+    title: "Meta & Google Ads",
+    href: "/facebook-ads-expert-bangladesh",
+    body: "Full-funnel campaign structure for Bangladesh and global markets — purchase and message campaigns, audience research, creative testing and budget scaling that protects your cost per order.",
+    points: ["Audience research & A/B testing", "Purchase & WhatsApp message campaigns", "Daily optimization & scaling"],
+  },
+  {
+    icon: Video,
+    tint: "bg-violet-50 text-violet-600",
+    title: "Ad Creative & Video",
+    href: "/services",
+    body: "Scroll-stopping product videos, UGC-style hooks and Reels in Bangla and English — scripted, edited and formatted for every placement so your ads earn the click.",
+    points: ["3-second hooks that stop the scroll", "Bangla & English copywriting", "9:16 Reels, Stories & feed formats"],
+  },
+  {
+    icon: FileCode,
+    tint: "bg-purple-50 text-purple-600",
+    title: "Landing Pages & Order Funnels",
+    href: "/landing-page-design-bangladesh",
+    body: "Fast, mobile-first COD landing pages with one-click order forms, bKash/Nagad checkout and objection-handling FAQs — built to turn ad clicks into confirmed orders.",
+    points: ["1-click Cash on Delivery order forms", "Sub-second mobile load speed", "Shopify, WooCommerce or custom build"],
+  },
+  {
+    icon: SlidersHorizontal,
+    tint: "bg-emerald-50 text-emerald-600",
+    title: "Meta Pixel & Server-Side CAPI",
+    href: "/meta-capi-setup",
+    body: "Browser + server tracking with event deduplication, GTM and GA4 — so Meta sees your real purchases and optimizes for buyers, not guesswork.",
+    points: ["100% event deduplication", "Domain verification & catalog sync", "High event match quality"],
+  },
+  {
+    icon: ShieldCheck,
+    tint: "bg-amber-50 text-amber-600",
+    title: "BM & Ad Account Audits",
+    href: "/contact",
+    body: "A clear-eyed audit of your Business Manager, ad account health, tracking and funnel — with a prioritized fix list before you spend another taka.",
+    points: ["Account health & restriction review", "Tracking & event quality check", "Prioritized action plan"],
+  },
+  {
+    icon: MessageSquare,
+    tint: "bg-rose-50 text-rose-600",
+    title: "SMS & WhatsApp Order Recovery",
+    href: "/services",
+    body: "Automated order confirmation and cart recovery on SMS and WhatsApp to cut fake orders, reduce returns and bring back buyers who almost checked out.",
+    points: ["COD confirmation automation", "Abandoned cart recovery flows", "Return-rate (RTO) reduction"],
+  },
+];
+
+const process = [
+  {
+    step: "01",
+    title: "Audit & Research",
+    body: "I review your ad account, page, offer and tracking first — and study what your buyers actually respond to before spending on ads.",
+  },
+  {
+    step: "02",
+    title: "Build the Funnel",
+    body: "Landing page, order form, Pixel + CAPI tracking and creative are set up as one system, so every click is measured end to end.",
+  },
+  {
+    step: "03",
+    title: "Test, Then Scale",
+    body: "Small-budget creative and audience tests find the winners. Budget scales step by step only on what the data proves.",
+  },
+  {
+    step: "04",
+    title: "Optimize & Report",
+    body: "Daily optimization, fresh creative before fatigue hits, and plain-language reports on spend, orders and cost per order.",
+  },
+];
+
+const faqs = [
+  {
+    q: "Do you work with businesses outside Bangladesh?",
+    a: "Yes. Most clients are Bangladesh e-commerce and f-commerce brands, and I also work with global clients on Meta/Google Ads, tracking setup and landing pages. Communication is in Bangla or English, whichever you prefer.",
+  },
+  {
+    q: "What do you need from me to start?",
+    a: "Your product or service details, price and margin, your Facebook Page, and access to your ad account and website if you have them. If you are starting from zero, I will set up the page assets, tracking and landing page for you.",
+  },
+  {
+    q: "Can you fix my tracking before running ads?",
+    a: "Yes — that is usually step one. I set up Meta Pixel with server-side Conversions API (CAPI), GTM and GA4 with proper event deduplication, so campaigns optimize on real purchase data.",
+  },
+  {
+    q: "Do you make the ad videos too?",
+    a: "Yes. Video creative is part of the service: hooks, scripts, editing and formats for Reels, Stories and feed, in Bangla and English. If you already have product videos, I can re-edit them into ad-ready versions.",
+  },
+  {
+    q: "How do we start working together?",
+    a: "Book a free strategy call or message me on WhatsApp. I will audit what you have, tell you honestly what to fix first, and suggest the package that fits — no pressure to buy the biggest one.",
+  },
+];
+
+const marqueeItems = [
+  "Meta Ads",
+  "Google Ads",
+  "Video Creatives",
+  "COD Landing Pages",
+  "Server-Side CAPI",
+  "GTM & GA4",
+  "BM Audits",
+  "WhatsApp Recovery",
+  "UGC & Reels",
+  "Sales Funnels",
+];
+
 export default function HomePage() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [content, setContent] = useState<SiteContent>(defaultSiteContent);
   const [selectedProject, setSelectedProject] = useState<CaseStudyItem | null>(null);
-
-  // Fetch dynamic content from PostgreSQL/local storage
-  useEffect(() => {
-    fetch("/api/content")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && data.content) {
-          setContent(data.content);
-        }
-      })
-      .catch((err) => console.error("Error loading dynamic content:", err));
-  }, []);
-
-  // Strategy call booking modal
   const [modalOpen, setModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState("Complete E-Com Growth Package");
-
-  // Interactive ROI & Growth Calculator
-  const [adBudget, setAdBudget] = useState(2500);
-  const [targetRoas, setTargetRoas] = useState(3.6);
-
-  // Contact Form State
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -74,13 +159,14 @@ export default function HomePage() {
   const [toastMsg, setToastMsg] = useState("");
   const [whatsappUrl, setWhatsappUrl] = useState("");
 
-  // FAQ Accordion State
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  // Calculated ROI values
-  const projectedRevenue = Math.round(adBudget * targetRoas);
-  const projectedProfit = Math.round(projectedRevenue - adBudget);
-  const netRoiPercent = Math.round(((projectedRevenue - adBudget) / adBudget) * 100);
+  useEffect(() => {
+    fetch("/api/content")
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success && data.content) setContent(data.content);
+      })
+      .catch((err) => console.error("Error loading dynamic content:", err));
+  }, []);
 
   const showNotification = (msg: string) => {
     setToastMsg(msg);
@@ -90,7 +176,6 @@ export default function HomePage() {
   const handleBookingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -106,7 +191,6 @@ export default function HomePage() {
             `Client inquiry for ${formData.service}. Business: ${formData.businessName || "N/A"}`,
         }),
       });
-
       const data = await res.json();
       if (data.success) {
         setFormSuccess(true);
@@ -129,1192 +213,778 @@ export default function HomePage() {
   };
 
   const openModalWithPackage = (pkgTitle: string) => {
-    setSelectedService(pkgTitle);
-    setFormData((prev) => ({
-      ...prev,
-      service: pkgTitle,
-    }));
+    setFormData((prev) => ({ ...prev, service: pkgTitle }));
     setModalOpen(true);
     setFormSuccess(false);
   };
 
-  return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 selection:bg-blue-600 selection:text-white relative font-sans">
-      {/* Background Soft Blobs */}
-      <div className="fixed -top-32 -left-32 w-[55vw] h-[55vw] rounded-full bg-blue-100/40 blur-[130px] pointer-events-none -z-10" />
-      <div className="fixed -bottom-32 -right-32 w-[50vw] h-[50vw] rounded-full bg-indigo-100/30 blur-[130px] pointer-events-none -z-10" />
-      <div className="fixed inset-0 bg-grid-dots opacity-25 pointer-events-none -z-10" />
+  const phoneDigits = content.profile.phone.replace(/[^0-9]/g, "");
+  const whatsappHref = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(
+    "Hi Tajul, I need help with ads, video making, and landing page for my business."
+  )}`;
 
-      {/* TOP TOAST NOTIFICATION */}
+  const stats = [
+    { value: content.profile.adSpend, label: "Ad Spend Managed" },
+    { value: content.profile.experienceYears, label: "Growth Experience" },
+    { value: content.profile.projectsCount, label: "Projects Delivered" },
+    { value: content.profile.satisfactionRate, label: "Client Satisfaction" },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#f6f7fb] font-sans text-slate-900">
       {toastMsg && (
-        <div className="fixed top-20 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700 animate-slide-in">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-          <span className="text-sm font-medium whitespace-nowrap">{toastMsg}</span>
+        <div className="fixed right-5 top-24 z-[60] flex max-w-[calc(100vw-2.5rem)] items-center gap-3 rounded-2xl border border-white/15 bg-[#0b1226] px-5 py-3.5 text-white shadow-2xl">
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
+          <span className="text-sm font-semibold">{toastMsg}</span>
         </div>
       )}
 
-      {/* Shared Global Header */}
       <SiteHeader phone={content.profile.phone} />
 
-      {/* ======================================================== */}
-      {/* 2. HERO SECTION (Targeting Bangladesh & Global E-Com)     */}
-      {/* ======================================================== */}
-      <section className="pt-32 pb-20 sm:pt-36 sm:pb-28 lg:pt-40 lg:pb-32 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            {/* Left Column */}
-            <div className="lg:col-span-7 text-center lg:text-left">
-              {/* Eyebrow - Single Line */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200/80 text-blue-700 mb-6 shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse-dot shrink-0" />
-                <span className="font-mono text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+      <main>
+        {/* ================= HERO ================= */}
+        <section className="hero-dark relative overflow-hidden pb-16 pt-32 text-white sm:pt-40 lg:pb-24">
+          <div aria-hidden className="bg-grid-dark absolute inset-0" />
+          <div className="container-x relative">
+            <div className="grid items-center gap-14 lg:grid-cols-12">
+              <div className="text-center lg:col-span-7 lg:text-left">
+                <span className="eyebrow eyebrow-dark animate-fade-up">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
                   {content.profile.tagline}
                 </span>
-              </div>
-
-              {/* Bold, Direct Headline */}
-              <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 tracking-tight leading-[1.18] mb-6">
-                {content.profile.headline}
-              </h1>
-
-              {/* Practical, Human Subhead */}
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed sm:leading-8 mb-9 max-w-xl mx-auto lg:mx-0">
-                {content.profile.subhead}
-              </p>
-
-              {/* Actions - Clean Single-Line Buttons */}
-              <div className="flex flex-wrap sm:flex-nowrap gap-3.5 justify-center lg:justify-start mb-12">
-                <button
-                  onClick={() => openModalWithPackage(content.packages[1]?.name || "Complete E-Com Growth Package")}
-                  className="primary-gradient-bg text-white font-bold px-7 py-4 rounded-xl flex items-center justify-center gap-2 glow-button text-sm sm:text-base shadow-md transition-all whitespace-nowrap shrink-0"
-                >
-                  <Phone className="w-4 h-4 shrink-0" />
-                  <span>Book Free Strategy Call</span>
-                </button>
-
-                <a
-                  href={`https://wa.me/${content.profile.phone.replace(/[^0-9]/g, "")}?text=Hi%20Tajul%2C%20I%20need%20help%20with%20ads%2C%20video%20making%2C%20and%20landing%20page%20for%20my%20business.`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-white hover:bg-slate-50 text-slate-800 font-bold px-6 py-4 rounded-xl border border-slate-200 shadow-2xs flex items-center justify-center gap-2 text-sm sm:text-base transition-all whitespace-nowrap shrink-0"
-                >
-                  <MessageSquare className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Chat on WhatsApp</span>
-                </a>
-
-                <a
-                  href="#packages"
-                  className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-blue-600 px-3 py-3 transition-colors whitespace-nowrap shrink-0"
-                >
-                  <span>See All Packages</span>
-                  <ChevronRight className="w-4 h-4 shrink-0" />
-                </a>
-              </div>
-
-              {/* Proof Numbers Bar - Single Line */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-10 border-t border-slate-200 text-left">
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight whitespace-nowrap">
-                    {content.profile.adSpend}
-                  </div>
-                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1.5 whitespace-nowrap">
-                    Ad Spend Managed
-                  </div>
+                <h1 className="animate-fade-up animate-fade-up-1 mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.6rem]">
+                  {content.profile.headline}
+                </h1>
+                <p className="animate-fade-up animate-fade-up-2 mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
+                  {content.profile.subhead}
+                </p>
+                <div className="animate-fade-up animate-fade-up-3 mt-9 flex flex-wrap justify-center gap-3.5 lg:justify-start">
+                  <button
+                    onClick={() =>
+                      openModalWithPackage(
+                        content.packages[1]?.name || "Complete E-Com Growth Package"
+                      )
+                    }
+                    className="btn-primary"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Book Free Strategy Call
+                  </button>
+                  <a
+                    href={whatsappHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-ghost-dark"
+                  >
+                    <MessageSquare className="h-4 w-4 text-emerald-400" />
+                    Chat on WhatsApp
+                  </a>
                 </div>
 
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight whitespace-nowrap">
-                    {content.profile.experienceYears}
-                  </div>
-                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1.5 whitespace-nowrap">
-                    Growth Experience
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight whitespace-nowrap">
-                    {content.profile.projectsCount}
-                  </div>
-                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1.5 whitespace-nowrap">
-                    Projects Delivered
-                  </div>
-                </div>
-
-                <div>
-                  <div className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-mono tracking-tight whitespace-nowrap">
-                    {content.profile.satisfactionRate}
-                  </div>
-                  <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1.5 whitespace-nowrap">
-                    Client Satisfaction
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Profile Column with Local Image (100% Reliable Loading) */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative max-w-sm sm:max-w-md mx-auto">
-                {/* Floating ROAS badge */}
-                <div className="absolute -top-5 -left-4 sm:-left-6 bg-white/95 backdrop-blur-md border border-slate-200 shadow-xl rounded-2xl p-3.5 flex items-center gap-3 z-20 animate-float-badge">
-                  <div className="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                    <TrendingUp className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
-                      Average Client Return
+                <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-9 text-left sm:grid-cols-4">
+                  {stats.map((stat) => (
+                    <div key={stat.label}>
+                      <dt className="order-2 mt-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                        {stat.label}
+                      </dt>
+                      <dd className="font-mono text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                        {stat.value}
+                      </dd>
                     </div>
-                    <div className="text-base font-extrabold text-slate-900 font-mono whitespace-nowrap">
-                      {content.profile.averageRoas} Blended ROAS
-                    </div>
-                  </div>
-                </div>
+                  ))}
+                </dl>
+              </div>
 
-                {/* Profile Card Frame */}
-                <div className="p-3.5 bg-white border border-slate-200/90 rounded-[2rem] shadow-xl relative z-10">
-                  <div className="relative aspect-[3/4] rounded-[1.6rem] overflow-hidden bg-slate-100">
-                    <Image
-                      src="/images/tazul_shahin.png"
-                      alt="Tajul Shahin - Digital Marketing & Performance Growth Specialist"
-                      fill
-                      className="object-cover object-top hover:scale-105 transition-transform duration-700"
-                      priority
-                      unoptimized
-                    />
-
-                    {/* Bottom Status bar - Single Line */}
-                    <div className="absolute bottom-3 left-3 right-3 p-3 bg-white/95 backdrop-blur-md border border-slate-200 rounded-xl flex items-center justify-between shadow-md">
-                      <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+              {/* Portrait */}
+              <div className="relative lg:col-span-5">
+                <div className="relative mx-auto max-w-sm sm:max-w-md">
+                  <div
+                    aria-hidden
+                    className="ring-conic absolute -inset-3 rounded-[2.4rem] opacity-70 blur-[2px]"
+                  />
+                  <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-[#0b1226] shadow-2xl">
+                    <div className="relative aspect-[3/4]">
+                      <Image
+                        src="/images/tazul_shahin.png"
+                        alt="Tajul Shahin — Digital Marketing & Performance Growth Specialist in Dhaka, Bangladesh"
+                        fill
+                        className="object-cover object-top"
+                        priority
+                        unoptimized
+                      />
+                      <div
+                        aria-hidden
+                        className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#060a16]/95 via-[#060a16]/45 to-transparent"
+                      />
+                      <div className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3">
                         <div>
-                          <span className="text-xs font-bold text-slate-900 block leading-tight whitespace-nowrap">
+                          <p className="flex items-center gap-2 text-base font-extrabold text-white">
+                            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse-dot" />
                             {content.profile.name}
-                          </span>
-                          <span className="text-[10px] text-slate-500 block whitespace-nowrap">
-                            {content.profile.location} · Online
-                          </span>
+                          </p>
+                          <p className="mt-1 flex items-center gap-1.5 text-xs font-semibold text-slate-300">
+                            <MapPin className="h-3.5 w-3.5" />
+                            {content.profile.location} · Working worldwide
+                          </p>
                         </div>
-                      </div>
-
-                      <div className="flex items-center gap-1 text-amber-500 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200/60 shrink-0">
-                        <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                        <span className="text-xs font-bold text-amber-800 whitespace-nowrap">
-                          5.0 Rating
+                        <span className="flex shrink-0 items-center gap-1 rounded-full border border-amber-300/30 bg-amber-400/15 px-2.5 py-1 text-xs font-extrabold text-amber-300">
+                          <Star className="h-3.5 w-3.5 fill-amber-300" />
+                          5.0
                         </span>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Ambient Circles */}
-                <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[112%] h-[112%] rounded-full border border-blue-200/60 pointer-events-none" />
-                <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[122%] h-[122%] rounded-full border border-slate-200/40 pointer-events-none" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ======================================================== */}
-      {/* 3. CORE SERVICES FOR BANGLADESHI BUSINESSES              */}
-      {/* ======================================================== */}
-      <section className="py-24 sm:py-32 bg-white border-y border-slate-200" id="services">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-mono text-xs font-bold uppercase tracking-wider mb-4 inline-block whitespace-nowrap">
-              Everything Your Business Needs
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-              Full-Stack <span className="text-blue-600">Marketing & Sales</span> Services
-            </h2>
-            <p className="text-slate-600 text-base leading-relaxed max-w-xl mx-auto">
-              From creative video ads to landing pages and server-side pixel tracking—all designed to lower your acquisition cost and drive sales.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Service 1: Ads Setup & Management */}
-            <div className="bg-slate-50/70 p-8 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-blue-100/80 text-blue-600 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                  <Target className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 whitespace-nowrap">
-                  Facebook & Google Ads Setup
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  Complete ad account setup, audience targeting (Bangladesh local or global export markets), purchase conversion campaigns, message ads, and daily budget scaling to prevent ad fatigue.
-                </p>
-                <ul className="space-y-2.5 text-xs font-medium text-slate-600 pt-4 border-t border-slate-200/60">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                    <span>Audience Research & A/B Testing</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                    <span>Purchase & WhatsApp Message Campaigns</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                    <span>Budget Allocation & Cost per Purchase (CPP) Reduction</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Service 2: Video Ad Making & Creatives */}
-            <div className="bg-slate-50/70 p-8 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-indigo-100/80 text-indigo-600 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                  <Video className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 whitespace-nowrap">
-                  Ad Creative & Video Making
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  In Bangladesh, video ads convert 3x higher than static images. I script, edit, and produce high-converting product videos, UGC hooks, voiceovers, and dynamic Reels/TikTok formats.
-                </p>
-                <ul className="space-y-2.5 text-xs font-medium text-slate-600 pt-4 border-t border-slate-200/60">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
-                    <span>Scroll-Stopping 3-Second Hooks</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
-                    <span>Bangla & English Ad Copywriting</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
-                    <span>Vertical 9:16 Reels, Stories & Feed Formats</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Service 3: High-Converting Landing Page */}
-            <div className="bg-slate-50/70 p-8 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-purple-100/80 text-purple-600 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                  <FileCode className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 whitespace-nowrap">
-                  Landing Page & Order Funnels
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  Fast, mobile-optimized 1-page checkout landing pages with Cash on Delivery (COD) order forms, bKash/Nagad checkout, objection-handling FAQs, and zero loading lag.
-                </p>
-                <ul className="space-y-2.5 text-xs font-medium text-slate-600 pt-4 border-t border-slate-200/60">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
-                    <span>1-Click Cash on Delivery Order Forms</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
-                    <span>Sub-Second Page Load Speed on Mobile</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-purple-600 shrink-0" />
-                    <span>WordPress / WooCommerce / Shopify / Custom</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Service 4: Pixel & Meta CAPI Server Tracking */}
-            <div className="bg-slate-50/70 p-8 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-emerald-100/80 text-emerald-600 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                  <SlidersHorizontal className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 whitespace-nowrap">
-                  Meta Pixel & Server-Side CAPI
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  Complete setup of Meta Conversions API (CAPI) on cloud server, Google Tag Manager (GTM), GA4, event deduplication, and domain verification. Eliminates iOS 14 tracking loss.
-                </p>
-                <ul className="space-y-2.5 text-xs font-medium text-slate-600 pt-4 border-t border-slate-200/60">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>100% Event Deduplication (Browser + Server)</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Domain Verification & Catalog Sync</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>High Event Match Quality (EMQ Score 8+)</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Service 5: Business Manager & Ad Account Audit */}
-            <div className="bg-slate-50/70 p-8 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-amber-100/80 text-amber-600 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                  <ShieldCheck className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 whitespace-nowrap">
-                  BM & Ad Account Health Audit
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  Diagnosing why your ads are restricted or underperforming. Thorough audit of your Business Manager setup, 2FA security, billing thresholds, and policy compliance to prevent bans.
-                </p>
-                <ul className="space-y-2.5 text-xs font-medium text-slate-600 pt-4 border-t border-slate-200/60">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Full Account Policy & Restriction Audit</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Payment Method & Dollar Card Setup Help</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                    <span>Ad Structure & Campaign Bottleneck Report</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Service 6: Revenue Funnels & Retention */}
-            <div className="bg-slate-50/70 p-8 rounded-2xl border border-slate-200 shadow-2xs hover:shadow-md hover:border-blue-300 transition-all flex flex-col justify-between group">
-              <div>
-                <div className="w-12 h-12 rounded-xl bg-rose-100/80 text-rose-600 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
-                  <Layers className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3 whitespace-nowrap">
-                  SMS & WhatsApp Order Recovery
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  Recover abandoned checkouts and reduce order cancellation rates. Automated SMS confirmations, WhatsApp notification sequences, and post-purchase customer retention.
-                </p>
-                <ul className="space-y-2.5 text-xs font-medium text-slate-600 pt-4 border-t border-slate-200/60">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0" />
-                    <span>Automated Order Confirmation via SMS</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0" />
-                    <span>Cut Return (RTO) Rate on Cash on Delivery</span>
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0" />
-                    <span>Repeat Customer Retargeting Funnels</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-14 text-left">
-            {[
-              {
-                href: "/facebook-ads-expert-bangladesh",
-                title: "Facebook Ads Expert in Bangladesh",
-                description:
-                  "Meta ads management with video creatives, COD funnels and CAPI tracking for e-commerce and f-commerce brands.",
-              },
-              {
-                href: "/meta-capi-setup",
-                title: "Meta Pixel & CAPI Setup",
-                description:
-                  "Server-side Conversions API with event deduplication and Event Match Quality 8+ so every sale counts once.",
-              },
-              {
-                href: "/landing-page-design-bangladesh",
-                title: "COD Landing Page Design in Bangladesh",
-                description:
-                  "Sub-second mobile landing pages with 1-click Cash on Delivery order forms and bKash/Nagad checkout.",
-              },
-            ].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="bg-slate-50 hover:bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-2xs p-6 transition-all group"
-              >
-                <h3 className="text-lg font-black text-slate-900 group-hover:text-blue-700 transition-colors mb-2">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed mb-4">
-                  {item.description}
-                </p>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600">
-                  Learn more <ArrowRight className="w-4 h-4" />
-                </span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="mt-14 text-center">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-blue-400 hover:text-blue-600 text-slate-800 font-bold text-sm shadow-2xs transition-all"
-            >
-              <span>Explore All 6 Services & Full Technical Breakdown</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ======================================================== */}
-      {/* 4. PACKAGES & PRICING (Tailored for Client Needs)       */}
-      {/* ======================================================== */}
-      <section className="py-24 sm:py-32 bg-[#F8FAFC]" id="packages">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-mono text-xs font-bold uppercase tracking-wider mb-4 inline-block whitespace-nowrap">
-              Tailored Performance Bundles
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-              All-In-One <span className="text-blue-600">Growth Packages</span>
-            </h2>
-            <p className="text-slate-600 text-base leading-relaxed max-w-xl mx-auto">
-              Choose the package that fits your business stage. Every bundle includes ads, creative assets, and technical tracking.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {content.packages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`bg-white p-8 rounded-2xl border flex flex-col justify-between transition-all ${
-                  pkg.popular
-                    ? "border-2 border-blue-600 shadow-lg relative hover:scale-[1.01]"
-                    : "border-slate-200 shadow-2xs hover:border-slate-300"
-                }`}
-              >
-                {pkg.badge && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 primary-gradient-bg px-3.5 py-1 rounded-full text-[10px] font-black text-white uppercase tracking-widest shadow-2xs whitespace-nowrap">
-                    {pkg.badge}
-                  </div>
-                )}
-                <div>
-                  <div
-                    className={`text-xs font-bold uppercase tracking-wider mb-3 whitespace-nowrap ${
-                      pkg.popular ? "text-blue-600" : "text-slate-500"
-                    }`}
-                  >
-                    {pkg.name}
-                  </div>
-                  <div className="mb-6 flex items-baseline gap-1.5">
-                    <span className="text-3xl sm:text-4xl font-black text-slate-900 font-mono whitespace-nowrap">
-                      {pkg.price}
+                  <div className="animate-float-badge absolute -left-3 top-8 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#0d1730]/92 p-3.5 shadow-2xl backdrop-blur-md sm:-left-8">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-400">
+                      <TrendingUp className="h-6 w-6" />
                     </span>
-                    <span className="text-slate-500 text-xs font-semibold whitespace-nowrap">
-                      {pkg.period}
+                    <span>
+                      <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                        Average Client Return
+                      </span>
+                      <span className="block font-mono text-base font-extrabold text-white">
+                        {content.profile.averageRoas} Blended ROAS
+                      </span>
                     </span>
                   </div>
-                  <p className="text-xs text-slate-600 mb-6 leading-relaxed">
-                    {pkg.description}
-                  </p>
-                  <ul className="space-y-3.5 mb-8 text-xs text-slate-600">
-                    {pkg.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-center gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+
+                  <div className="absolute -right-2 bottom-24 hidden items-center gap-2.5 rounded-2xl border border-white/15 bg-[#0d1730]/92 px-4 py-3 shadow-2xl backdrop-blur-md sm:flex lg:-right-6">
+                    <Radar className="h-5 w-5 text-blue-400" />
+                    <span className="text-xs font-extrabold leading-tight text-white">
+                      Pixel + CAPI
+                      <span className="block font-semibold text-slate-400">Server-side tracking</span>
+                    </span>
+                  </div>
                 </div>
-
-                <button
-                  onClick={() => openModalWithPackage(`${pkg.name} (${pkg.price}${pkg.period})`)}
-                  className={`w-full py-3.5 rounded-xl font-bold text-xs transition-all whitespace-nowrap ${
-                    pkg.popular
-                      ? "primary-gradient-bg text-white glow-button shadow-2xs"
-                      : "border border-slate-300 hover:border-blue-600 text-slate-800 hover:text-blue-600"
-                  }`}
-                >
-                  Select {pkg.name}
-                </button>
               </div>
-            ))}
+            </div>
           </div>
+        </section>
 
-          <div className="mt-14 text-center">
-            <Link
-              href="/packages"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:text-blue-600 text-slate-800 font-bold text-sm shadow-2xs transition-all"
-            >
-              <span>Compare All Package Features & Interactive ROI Forecaster</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <LiveClientWork limit={6} />
-
-      {/* ======================================================== */}
-      {/* 5. VERIFIED CLIENT RESULTS (Local Images)                */}
-      {/* ======================================================== */}
-      <section className="py-24 sm:py-32 bg-white border-y border-slate-200" id="case-studies">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
-            <div>
-              <span className="px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-mono text-xs font-bold uppercase tracking-wider mb-4 inline-block whitespace-nowrap">
-                Real Client Results
+        {/* ================= MARQUEE ================= */}
+        <div className="overflow-hidden border-b border-slate-200 bg-white py-5" aria-hidden>
+          <div className="animate-marquee flex w-max items-center gap-10 pr-10">
+            {[...marqueeItems, ...marqueeItems].map((item, i) => (
+              <span
+                key={`${item}-${i}`}
+                className="flex items-center gap-10 whitespace-nowrap font-mono text-xs font-bold uppercase tracking-[0.2em] text-slate-400"
+              >
+                {item}
+                <Sparkles className="h-3.5 w-3.5 text-blue-500" />
               </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Case Studies & <span className="text-blue-600">Verified Growth</span>
+            ))}
+          </div>
+        </div>
+
+        {/* ================= SERVICES ================= */}
+        <section className="bg-white py-20 sm:py-28" id="services">
+          <div className="container-x">
+            <div className="mx-auto mb-14 max-w-2xl text-center">
+              <span className="eyebrow eyebrow-light">Everything Your Business Needs</span>
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+                Full-stack <span className="text-gradient-light">marketing &amp; sales</span>{" "}
+                services
               </h2>
-              <p className="text-slate-600 text-base mt-2 max-w-xl leading-relaxed">
-                Measured results from live campaigns. How we scaled revenue and cut customer acquisition costs.
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                From creative video ads to landing pages and server-side tracking — one
+                connected system designed to lower your cost per order and drive predictable
+                sales.
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
-                Real Ad Accounts · Audited Data
-              </span>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {services.map((service) => (
+                <article key={service.title} className="card-premium group flex flex-col p-7 sm:p-8">
+                  <span
+                    className={`flex h-13 w-13 items-center justify-center rounded-2xl p-3 ${service.tint}`}
+                  >
+                    <service.icon className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-6 text-xl font-extrabold tracking-tight text-slate-900">
+                    {service.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{service.body}</p>
+                  <ul className="mt-6 space-y-2.5 border-t border-slate-100 pt-5 text-[13px] font-semibold text-slate-600">
+                    {service.points.map((point) => (
+                      <li key={point} className="flex items-start gap-2">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={service.href}
+                    className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-extrabold text-blue-700 transition-colors hover:text-violet-700"
+                  >
+                    Learn more
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </article>
+              ))}
             </div>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {content.caseStudies.map((cs) => (
-              <div
-                key={cs.id}
-                className="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden hover:shadow-lg hover:border-blue-300 transition-all flex flex-col group"
-              >
-                <Link
-                  href={`/case-studies/${cs.id}`}
-                  className="relative h-56 overflow-hidden bg-slate-100 block"
+        {/* ================= PROCESS ================= */}
+        <section className="hero-dark relative overflow-hidden py-20 text-white sm:py-28">
+          <div aria-hidden className="bg-grid-dark absolute inset-0" />
+          <div className="container-x relative">
+            <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+              <div className="max-w-2xl">
+                <span className="eyebrow eyebrow-dark">How I Work</span>
+                <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+                  No guesswork. A system built to{" "}
+                  <span className="text-gradient">turn clicks into orders</span>
+                </h2>
+              </div>
+              <p className="max-w-md text-base leading-relaxed text-slate-300">
+                Most ad accounts fail on tracking, creative or the landing page — rarely on
+                budget. I fix the system first, then scale what works.
+              </p>
+            </div>
+
+            <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {process.map((item) => (
+                <li
+                  key={item.step}
+                  className="rounded-3xl border border-white/10 bg-white/[0.045] p-7 backdrop-blur-sm transition-colors hover:border-blue-400/40 hover:bg-white/[0.07]"
                 >
-                  <Image
-                    src={cs.image}
-                    alt={cs.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    unoptimized
-                  />
-                  <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-md px-3.5 py-1 rounded-full text-[11px] font-bold text-blue-700 uppercase tracking-wider whitespace-nowrap shadow-xs">
-                    {cs.category}
-                  </div>
-                  <div className="absolute inset-0 bg-blue-900/0 group-hover:bg-blue-900/20 transition-colors flex items-center justify-center pointer-events-none">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity px-4 py-2 rounded-xl bg-white/95 text-slate-900 text-xs font-bold shadow-lg flex items-center gap-1.5 whitespace-nowrap">
-                      <span>View Case Study Breakdown</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-blue-600" />
+                  <span className="font-mono text-sm font-extrabold tracking-[0.2em] text-blue-400">
+                    {item.step}
+                  </span>
+                  <h3 className="mt-4 text-lg font-extrabold tracking-tight">{item.title}</h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{item.body}</p>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-3xl border border-white/10 bg-white/[0.045] px-7 py-6">
+              <span className="flex items-center gap-2.5 text-sm font-extrabold">
+                <BarChart3 className="h-5 w-5 text-emerald-400" />
+                Tracked end to end
+              </span>
+              {["Meta Pixel", "Conversions API", "GTM", "GA4", "Catalog Sync", "Domain Verification"].map(
+                (tool) => (
+                  <span key={tool} className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">
+                    {tool}
+                  </span>
+                )
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* ================= LIVE CLIENT WORK ================= */}
+        <LiveClientWork limit={6} />
+
+        {/* ================= PACKAGES ================= */}
+        <section className="bg-white py-20 sm:py-28" id="packages">
+          <div className="container-x">
+            <div className="mx-auto mb-14 max-w-2xl text-center">
+              <span className="eyebrow eyebrow-light">Growth Packages</span>
+              <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+                Pick the engine that fits{" "}
+                <span className="text-gradient-light">your stage</span>
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-slate-600">
+                Transparent monthly packages — ads, creative, landing page and tracking handled
+                for you. Not sure which one? Start with the free audit.
+              </p>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+              {content.packages.map((pkg) => (
+                <article
+                  key={pkg.id}
+                  className={
+                    pkg.popular
+                      ? "hero-dark relative flex flex-col rounded-[1.75rem] p-7 text-white shadow-[0_32px_56px_-20px_rgba(37,99,235,0.55)] ring-1 ring-blue-400/40 xl:-my-3 xl:py-10"
+                      : "card-premium flex flex-col p-7"
+                  }
+                >
+                  {pkg.badge && (
+                    <span
+                      className={`mb-5 inline-flex w-fit rounded-full px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] ${
+                        pkg.popular
+                          ? "bg-blue-500/20 text-blue-200 ring-1 ring-blue-300/40"
+                          : "bg-blue-50 text-blue-700 ring-1 ring-blue-100"
+                      }`}
+                    >
+                      {pkg.badge}
                     </span>
+                  )}
+                  <h3
+                    className={`text-lg font-extrabold leading-snug tracking-tight ${
+                      pkg.popular ? "text-white" : "text-slate-900"
+                    }`}
+                  >
+                    {pkg.name}
+                  </h3>
+                  <p
+                    className={`mt-3 text-sm leading-relaxed ${
+                      pkg.popular ? "text-slate-300" : "text-slate-600"
+                    }`}
+                  >
+                    {pkg.description}
+                  </p>
+                  <p className="mt-6 flex items-baseline gap-1.5">
+                    <span
+                      className={`font-mono text-4xl font-extrabold tracking-tight ${
+                        pkg.popular ? "text-white" : "text-slate-900"
+                      }`}
+                    >
+                      {pkg.price}
+                    </span>
+                    <span
+                      className={`text-sm font-bold ${
+                        pkg.popular ? "text-slate-400" : "text-slate-500"
+                      }`}
+                    >
+                      {pkg.period}
+                    </span>
+                  </p>
+                  <ul
+                    className={`mt-6 space-y-3 border-t pt-6 text-[13px] font-semibold leading-relaxed ${
+                      pkg.popular
+                        ? "border-white/12 text-slate-200"
+                        : "border-slate-100 text-slate-600"
+                    }`}
+                  >
+                    {pkg.features.map((feature) => (
+                      <li key={feature} className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            pkg.popular ? "text-emerald-400" : "text-blue-600"
+                          }`}
+                        />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-8">
+                    <button
+                      onClick={() => openModalWithPackage(`${pkg.name} (${pkg.price}${pkg.period})`)}
+                      className={pkg.popular ? "btn-primary w-full" : "btn-ghost-light w-full"}
+                    >
+                      Start With This Package
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
                   </div>
-                </Link>
+                </article>
+              ))}
+            </div>
 
-                <div className="p-7 flex flex-col flex-grow justify-between">
-                  <div>
-                    {cs.client && (
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 mb-2">
-                        <Building2 className="w-3.5 h-3.5 shrink-0" />
-                        <span className="truncate">{cs.client}</span>
-                      </div>
-                    )}
-                    <Link href={`/case-studies/${cs.id}`}>
-                      <h3 className="text-xl font-bold text-slate-900 mb-2 hover:text-blue-600 transition-colors">
-                        {cs.title}
-                      </h3>
-                    </Link>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-2">
-                      {cs.description}
+            <p className="mt-12 text-center">
+              <Link
+                href="/packages"
+                className="inline-flex items-center gap-2 text-sm font-extrabold text-blue-700 transition-colors hover:text-violet-700"
+              >
+                Compare all package features
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </p>
+          </div>
+        </section>
+
+        {/* ================= CASE STUDIES ================= */}
+        <section className="bg-[#f6f7fb] py-20 sm:py-28" id="case-studies">
+          <div className="container-x">
+            <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <span className="eyebrow eyebrow-light">Case Studies</span>
+                <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
+                  Work that <span className="text-gradient-light">moved the numbers</span>
+                </h2>
+              </div>
+              <Link href="/case-studies" className="btn-ghost-light shrink-0 !px-6 !py-3 text-sm">
+                All Case Studies
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {content.caseStudies.map((study) => (
+                <article key={study.id} className="card-premium group flex flex-col overflow-hidden">
+                  <button
+                    onClick={() => setSelectedProject(study)}
+                    className="relative block aspect-[16/10] w-full overflow-hidden bg-slate-100 text-left"
+                    aria-label={`Open case study: ${study.title}`}
+                  >
+                    <Image
+                      src={resolveCaseImage(study.image)}
+                      alt={`${study.category} — illustrative photography`}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      unoptimized
+                    />
+                    <span className="absolute left-4 top-4 rounded-full bg-[#060a16]/80 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                      {study.category}
+                    </span>
+                  </button>
+                  <div className="flex flex-1 flex-col p-7">
+                    <h3 className="text-xl font-extrabold tracking-tight text-slate-900">
+                      {study.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
+                      {study.description}
                     </p>
+                    <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-100 pt-5">
+                      {[study.metric1, study.metric2].map((metric) => (
+                        <div key={metric.label}>
+                          <dd className="font-mono text-2xl font-extrabold tracking-tight text-slate-900">
+                            {metric.value}
+                          </dd>
+                          <dt className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
+                            {metric.label}
+                          </dt>
+                        </div>
+                      ))}
+                    </dl>
+                    <button
+                      onClick={() => setSelectedProject(study)}
+                      className="mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-extrabold text-blue-700 transition-colors hover:text-violet-700"
+                    >
+                      Read the full story
+                      <ArrowUpRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-                    {cs.deliverables && cs.deliverables.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 mb-5">
-                        {cs.deliverables.slice(0, 2).map((d, dIdx) => (
+        {/* ================= FAQ ================= */}
+        <section className="bg-white py-20 sm:py-28" id="faq">
+          <div className="container-x">
+            <div className="grid gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <span className="eyebrow eyebrow-light">Questions</span>
+                <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl lg:leading-[1.15]">
+                  Before you <span className="text-gradient-light">hire me</span>
+                </h2>
+                <p className="mt-4 max-w-md text-base leading-relaxed text-slate-600">
+                  Straight answers, no agency fluff. Anything else on your mind — message me on
+                  WhatsApp and I will reply personally.
+                </p>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost-light mt-7"
+                >
+                  <MessageSquare className="h-4 w-4 text-emerald-600" />
+                  Ask on WhatsApp
+                </a>
+              </div>
+              <div className="lg:col-span-7">
+                <div className="divide-y divide-slate-200 rounded-[1.75rem] border border-slate-200 bg-[#fbfcfe] px-6 sm:px-8">
+                  {faqs.map((faq, i) => {
+                    const open = openFaq === i;
+                    return (
+                      <div key={faq.q}>
+                        <button
+                          onClick={() => setOpenFaq(open ? null : i)}
+                          aria-expanded={open}
+                          className="flex w-full items-center justify-between gap-4 py-6 text-left"
+                        >
+                          <span className="text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">
+                            {faq.q}
+                          </span>
                           <span
-                            key={dIdx}
-                            className="px-2.5 py-0.5 rounded-md bg-slate-100 text-[11px] font-medium text-slate-700 border border-slate-200/60"
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-300 ${
+                              open
+                                ? "rotate-180 border-blue-600 bg-blue-600 text-white"
+                                : "border-slate-300 bg-white text-slate-600"
+                            }`}
                           >
-                            {d}
+                            <ChevronDown className="h-4 w-4" />
                           </span>
-                        ))}
-                        {cs.deliverables.length > 2 && (
-                          <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[10px] font-bold text-blue-600">
-                            +{cs.deliverables.length - 2} more
-                          </span>
+                        </button>
+                        {open && (
+                          <p className="max-w-2xl pb-7 text-sm leading-relaxed text-slate-600 sm:text-base">
+                            {faq.a}
+                          </p>
                         )}
                       </div>
-                    )}
-                  </div>
-
-                  <div>
-                    <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100 font-mono">
-                      <div>
-                        <div className="text-2xl font-black text-slate-900 whitespace-nowrap">
-                          {cs.metric1.value}
-                        </div>
-                        <div className="text-[11px] uppercase font-bold text-slate-500 whitespace-nowrap">
-                          {cs.metric1.label}
-                        </div>
-                      </div>
-                      <div>
-                        <div className="text-2xl font-black text-blue-600 whitespace-nowrap">
-                          {cs.metric2.value}
-                        </div>
-                        <div className="text-[11px] uppercase font-bold text-slate-500 whitespace-nowrap">
-                          {cs.metric2.label}
-                        </div>
-                      </div>
-                    </div>
-
-                    <Link
-                      href={`/case-studies/${cs.id}`}
-                      className="mt-5 w-full py-2.5 px-4 rounded-xl bg-slate-50 group-hover:primary-gradient-bg text-slate-800 group-hover:text-white font-bold text-xs flex items-center justify-center gap-2 transition-all border border-slate-200 group-hover:border-blue-600 shadow-2xs whitespace-nowrap"
-                    >
-                      <span>View Full Details & Metrics</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </Link>
-                  </div>
+                    );
+                  })}
                 </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link
-              href="/case-studies"
-              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-slate-200 bg-white hover:border-blue-300 hover:text-blue-600 text-slate-800 font-bold text-sm shadow-2xs transition-all"
-            >
-              <span>Explore All Verified Case Studies</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* ======================================================== */}
-      {/* 6. CONTACT & FREE STRATEGY CALL BOOKING                   */}
-      {/* ======================================================== */}
-      <section className="py-24 sm:py-32 bg-[#F8FAFC]" id="contact">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden p-8 sm:p-14 lg:p-16">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              {/* Left Column: Direct Contact Info */}
-              <div className="lg:col-span-5">
-                <span className="text-blue-600 font-mono text-xs font-bold uppercase tracking-widest block mb-3 whitespace-nowrap">
-                  Direct Line
-                </span>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
-                  Let&apos;s Discuss Your <span className="text-blue-600">Business Growth</span>
-                </h2>
-                <p className="text-slate-600 text-sm sm:text-base leading-relaxed sm:leading-7 mb-9">
-                  Want an audit of your ad account, a high-converting landing page, or video creatives for your products? Message me on WhatsApp directly or submit the form.
-                </p>
-
-                <div className="space-y-4">
-                  <a
-                    href={`https://wa.me/${content.profile.phone.replace(/[^0-9]/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-4 p-4.5 rounded-2xl bg-emerald-50/60 border border-emerald-200/80 hover:border-emerald-300 hover:bg-emerald-50 transition-all group"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-xs">
-                      <Phone className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider whitespace-nowrap">
-                        Instant WhatsApp Chat
-                      </div>
-                      <div className="text-base font-bold text-slate-900 font-mono whitespace-nowrap">
-                        {content.profile.phone}
-                      </div>
-                    </div>
-                  </a>
-
-                  <a
-                    href={`mailto:${content.profile.email}`}
-                    className="flex items-center gap-4 p-4.5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-blue-300 hover:bg-blue-50/30 transition-all group"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider whitespace-nowrap">
-                        Email Address
-                      </div>
-                      <div className="text-sm font-bold text-slate-900 whitespace-nowrap">
-                        {content.profile.email}
-                      </div>
-                    </div>
-                  </a>
-
-                  <div className="flex items-center gap-4 p-4.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                    <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                      <MapPin className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider whitespace-nowrap">
-                        Office Location
-                      </div>
-                      <div className="text-sm font-bold text-slate-900 whitespace-nowrap">
-                        {content.profile.location} · Available Worldwide
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right Column: Direct Form */}
-              <div className="lg:col-span-7 bg-slate-50/70 p-7 sm:p-10 rounded-2xl border border-slate-200">
-                <h3 className="text-lg font-bold text-slate-900 mb-1.5 whitespace-nowrap">
-                  Request a Free Strategy & Ad Account Audit
-                </h3>
-                <p className="text-xs text-slate-500 mb-7 leading-relaxed">
-                  Fill in your details below. I will personally review your business and reply within a few hours.
-                </p>
-
-                {formSuccess ? (
-                  <div className="text-center py-10 bg-white rounded-xl border border-emerald-200 p-6 space-y-4">
-                    <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
-                    <h4 className="text-lg font-bold text-slate-900 whitespace-nowrap">Inquiry Received!</h4>
-                    <p className="text-xs text-slate-600 max-w-md mx-auto leading-relaxed">
-                      Thank you for submitting your details. I review every submission personally and will be in touch shortly.
-                    </p>
-                    {whatsappUrl && (
-                      <div className="pt-2">
-                        <a
-                          href={whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all whitespace-nowrap"
-                        >
-                          <span className="w-2 h-2 rounded-full bg-white animate-pulse shrink-0" />
-                          <span>Click to Open WhatsApp & Message Tajul Now</span>
-                        </a>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <form onSubmit={handleBookingSubmit} className="space-y-5">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 whitespace-nowrap">
-                          Your Name *
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={formData.name}
-                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          placeholder="Your Name"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 whitespace-nowrap">
-                          Phone / WhatsApp Number *
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          placeholder="017... or 016..."
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 whitespace-nowrap">
-                          Email Address
-                        </label>
-                        <input
-                          type="email"
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="you@gmail.com"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 whitespace-nowrap">
-                          Page / Website Link
-                        </label>
-                        <input
-                          type="text"
-                          value={formData.businessName}
-                          onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                          placeholder="facebook.com/yourpage"
-                          className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 whitespace-nowrap">
-                          Select Service Package
-                        </label>
-                        <select
-                          value={formData.service}
-                          onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                          className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                        >
-                          <option>Complete E-Com Growth Package ($399/mo)</option>
-                          <option>Starter Ads & Video Package ($199/mo)</option>
-                          <option>Scale & Omnichannel Package ($699/mo)</option>
-                          <option>One-Time Setup & Audit Sprint ($149)</option>
-                          <option>Landing Page Design Only</option>
-                          <option>Meta Pixel & CAPI Fix Only</option>
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 whitespace-nowrap">
-                          Monthly Ad Budget
-                        </label>
-                        <select
-                          value={formData.budget}
-                          onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                          className="w-full px-3.5 py-3 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                        >
-                          <option>Under 30,000 BDT /mo</option>
-                          <option>30,000 - 60,000 BDT /mo</option>
-                          <option>60,000 - 1,50,000 BDT /mo</option>
-                          <option>1,50,000+ BDT /mo</option>
-                          <option>Flexible / To Discuss</option>
-                        </select>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2 whitespace-nowrap">
-                        What product/service do you sell?
-                      </label>
-                      <textarea
-                        rows={2}
-                        value={formData.message}
-                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        placeholder="e.g. We sell women's apparel / cosmetics / electronics via Facebook page & website..."
-                        className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                      />
-                    </div>
-
-                    <button
-                      type="submit"
-                      disabled={submitting}
-                      className="w-full primary-gradient-bg text-white font-bold py-4 px-6 rounded-xl shadow-sm glow-button text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50 whitespace-nowrap"
-                    >
-                      <span>{submitting ? "Submitting Inquiry..." : "Submit Strategy Request"}</span>
-                      <ArrowRight className="w-4 h-4 shrink-0" />
-                    </button>
-                  </form>
-                )}
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Global Shared Footer */}
+        {/* ================= FINAL CTA ================= */}
+        <section className="hero-dark relative overflow-hidden py-20 text-white sm:py-28" id="contact">
+          <div aria-hidden className="bg-grid-dark absolute inset-0" />
+          <div className="container-x relative">
+            <div className="mx-auto max-w-3xl text-center">
+              <span className="eyebrow eyebrow-dark">
+                <Zap className="h-3.5 w-3.5" />
+                Free Ad Account &amp; Funnel Audit
+              </span>
+              <h2 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-5xl sm:leading-[1.12]">
+                Let&apos;s find out why your ads{" "}
+                <span className="text-gradient">aren&apos;t selling</span> — and fix it
+              </h2>
+              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                Send me your page or store link. I will review your ads, tracking and landing
+                page, and tell you exactly what to fix first.
+              </p>
+              <div className="mt-9 flex flex-wrap justify-center gap-3.5">
+                <button
+                  onClick={() => openModalWithPackage("Free Ad Account & Funnel Audit")}
+                  className="btn-primary"
+                >
+                  <Phone className="h-4 w-4" />
+                  Book Free Strategy Call
+                </button>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost-dark"
+                >
+                  <MessageSquare className="h-4 w-4 text-emerald-400" />
+                  Chat on WhatsApp
+                </a>
+              </div>
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-slate-400">
+                <a
+                  href={`mailto:${content.profile.email}`}
+                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                >
+                  <Mail className="h-4 w-4 text-blue-400" />
+                  {content.profile.email}
+                </a>
+                <span className="inline-flex items-center gap-2">
+                  <MapPin className="h-4 w-4 text-slate-500" />
+                  {content.profile.location} · Working worldwide
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
       <SiteFooter
         phone={content.profile.phone}
         email={content.profile.email}
         location={content.profile.location}
       />
 
-      {/* Floating WhatsApp Action Button */}
-      <a
-        href="https://wa.me/8801629105607?text=Hi%20Tajul%2C%20I%20would%20like%20to%20discuss%20growing%20my%20business."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-6 right-6 z-40 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all"
-        title="Chat with Tajul on WhatsApp"
-        aria-label="WhatsApp"
-      >
-        <Phone className="w-6 h-6" />
-      </a>
-
-      {/* ======================================================== */}
-      {/* BOOKING MODAL                                            */}
-      {/* ======================================================== */}
+      {/* ================= BOOKING MODAL ================= */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 shadow-2xl relative max-h-[90vh] overflow-y-auto">
-            <button
-              onClick={() => setModalOpen(false)}
-              className="absolute top-5 right-5 text-slate-400 hover:text-slate-800 p-1 rounded-lg"
-            >
-              <X className="w-6 h-6" />
-            </button>
-
-            <div className="mb-6">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600 font-mono whitespace-nowrap">
-                Direct Client Booking
-              </span>
-              <h3 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-1 whitespace-nowrap">
-                Book a Free Strategy Session
-              </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Package: <span className="font-semibold text-slate-800">{selectedService}</span>
-              </p>
+        <div
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-[#04070f]/70 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Book a strategy call"
+          onClick={() => setModalOpen(false)}
+        >
+          <div
+            className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-[1.75rem] bg-white p-7 shadow-2xl sm:rounded-[1.75rem] sm:p-9"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <span className="eyebrow eyebrow-light">Free Strategy Call</span>
+                <h3 className="mt-4 text-2xl font-extrabold tracking-tight text-slate-900">
+                  Tell me about your business
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
+                  {formData.service}
+                </p>
+              </div>
+              <button
+                onClick={() => setModalOpen(false)}
+                className="shrink-0 rounded-full border border-slate-200 p-2 text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-900"
+                aria-label="Close"
+              >
+                <X className="h-5 w-5" />
+              </button>
             </div>
 
             {formSuccess ? (
-              <div className="text-center py-8 space-y-4">
-                <CheckCircle2 className="w-12 h-12 text-emerald-500 mx-auto" />
-                <h4 className="text-lg font-bold text-slate-900 whitespace-nowrap">Inquiry Confirmed!</h4>
-                <p className="text-xs text-slate-600">
-                  Tajul Shahin will review your brand details and reach out on WhatsApp/Phone.
+              <div className="mt-8 text-center">
+                <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+                  <CheckCircle2 className="h-9 w-9" />
+                </span>
+                <h4 className="mt-5 text-xl font-extrabold text-slate-900">
+                  Inquiry received, {formData.name.split(" ")[0] || "friend"}!
+                </h4>
+                <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-slate-600">
+                  I will get back to you shortly. Want a faster reply? Continue the conversation
+                  on WhatsApp.
                 </p>
-                {whatsappUrl && (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all mt-2 whitespace-nowrap"
-                  >
-                    <span>Open WhatsApp Directly</span>
-                    <ArrowRight className="w-4 h-4 shrink-0" />
-                  </a>
-                )}
-                <button
-                  onClick={() => setModalOpen(false)}
-                  className="block w-full text-xs text-slate-400 hover:text-slate-700 font-semibold pt-4"
+                <a
+                  href={whatsappUrl || whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary mt-7 w-full"
                 >
-                  Close
-                </button>
+                  <MessageSquare className="h-4 w-4" />
+                  Continue on WhatsApp
+                </a>
               </div>
             ) : (
-              <form onSubmit={handleBookingSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 whitespace-nowrap">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Full name"
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 whitespace-nowrap">
-                      WhatsApp / Phone *
+              <form onSubmit={handleBookingSubmit} className="mt-7 space-y-4">
+                {(
+                  [
+                    { key: "name", label: "Your name", type: "text", required: true, placeholder: "e.g. Rahim Uddin" },
+                    { key: "phone", label: "Phone / WhatsApp number", type: "tel", required: true, placeholder: "01XXXXXXXXX" },
+                    { key: "email", label: "Email", type: "email", required: false, placeholder: "you@business.com" },
+                    { key: "businessName", label: "Business / Page name", type: "text", required: false, placeholder: "Your brand name" },
+                  ] as const
+                ).map((field) => (
+                  <div key={field.key}>
+                    <label
+                      htmlFor={`booking-${field.key}`}
+                      className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-slate-500"
+                    >
+                      {field.label}
+                      {field.required && <span className="text-rose-500"> *</span>}
                     </label>
                     <input
-                      type="text"
-                      required
-                      value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="017... or 016..."
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                      id={`booking-${field.key}`}
+                      type={field.type}
+                      required={field.required}
+                      placeholder={field.placeholder}
+                      value={formData[field.key]}
+                      onChange={(e) =>
+                        setFormData((prev) => ({ ...prev, [field.key]: e.target.value }))
+                      }
+                      className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 outline-none transition-colors placeholder:font-medium placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
                     />
                   </div>
-
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 whitespace-nowrap">
-                      Page / Website Link
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.businessName}
-                      onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                      placeholder="facebook.com/page"
-                      className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
-                    />
-                  </div>
-                </div>
-
+                ))}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 whitespace-nowrap">
-                    Selected Package
-                  </label>
-                  <select
-                    value={formData.service}
-                    onChange={(e) => setFormData({ ...formData, service: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                  <label
+                    htmlFor="booking-message"
+                    className="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-slate-500"
                   >
-                    <option>Complete E-Com Growth Package ($399/mo)</option>
-                    <option>Starter Ads & Video Package ($199/mo)</option>
-                    <option>Scale & Omnichannel Package ($699/mo)</option>
-                    <option>One-Time Setup & Audit Sprint ($149)</option>
-                    <option>Landing Page Design Only</option>
-                    <option>Meta Pixel & CAPI Fix Only</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 whitespace-nowrap">
-                    Tell me about your product or goal
+                    What do you want to achieve?
                   </label>
                   <textarea
-                    rows={2}
+                    id="booking-message"
+                    rows={3}
+                    placeholder="e.g. I sell fashion products on Facebook, ads are running but orders are low…"
                     value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="e.g. Scaling Facebook ads for my clothing brand..."
-                    className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
+                    onChange={(e) =>
+                      setFormData((prev) => ({ ...prev, message: e.target.value }))
+                    }
+                    className="w-full resize-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 outline-none transition-colors placeholder:font-medium placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
                   />
                 </div>
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full primary-gradient-bg text-white font-bold py-3.5 px-4 rounded-xl shadow-sm glow-button text-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50 whitespace-nowrap"
-                >
-                  <span>{submitting ? "Booking..." : "Confirm & Send Request"}</span>
-                  <ArrowRight className="w-4 h-4 shrink-0" />
+                <button type="submit" disabled={submitting} className="btn-primary w-full disabled:opacity-60">
+                  {submitting ? "Sending…" : "Request My Free Audit"}
+                  {!submitting && <ArrowRight className="h-4 w-4" />}
                 </button>
+                <p className="text-center text-xs font-medium text-slate-400">
+                  No spam, no obligation. Your details stay with me.
+                </p>
               </form>
             )}
           </div>
         </div>
       )}
 
-      {/* ======================================================== */}
-      {/* 8. PROJECT / CASE STUDY FULL DETAILS MODAL                */}
-      {/* ======================================================== */}
+      {/* ================= CASE STUDY MODAL ================= */}
       {selectedProject && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-fade-in"
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-[#04070f]/70 backdrop-blur-sm sm:items-center sm:p-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedProject.title}
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="relative w-full max-w-3xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-8 max-h-[90vh] flex flex-col"
+            className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-[1.75rem] bg-white shadow-2xl sm:rounded-[1.75rem]"
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header */}
-            <div className="p-6 sm:p-8 border-b border-slate-100 flex justify-between items-start bg-slate-50/70">
-              <div>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-700 font-mono text-xs font-bold uppercase tracking-wider">
-                    {selectedProject.category}
-                  </span>
-                  {selectedProject.client && (
-                    <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white px-3 py-1 rounded-full border border-slate-200 shadow-2xs">
-                      <Building2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                      <span>{selectedProject.client}</span>
-                    </span>
-                  )}
-                </div>
-                <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                  {selectedProject.title}
-                </h3>
-              </div>
-
+            <div className="relative aspect-[16/9] bg-slate-100">
+              <Image
+                src={resolveCaseImage(selectedProject.image)}
+                alt={`${selectedProject.category} — illustrative photography`}
+                fill
+                className="object-cover"
+                unoptimized
+              />
               <button
-                type="button"
                 onClick={() => setSelectedProject(null)}
-                className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center transition-colors shrink-0 shadow-xs"
+                className="absolute right-4 top-4 rounded-full bg-[#060a16]/70 p-2 text-white backdrop-blur-md transition-colors hover:bg-[#060a16]"
+                aria-label="Close case study"
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" />
               </button>
+              <span className="absolute left-4 top-4 rounded-full bg-[#060a16]/80 px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                {selectedProject.category}
+              </span>
             </div>
-
-            {/* Modal Scrollable Body */}
-            <div className="p-6 sm:p-8 space-y-6 overflow-y-auto">
-              {/* Media banner */}
-              <div className="relative h-64 sm:h-80 w-full rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
-                <Image
-                  src={selectedProject.image}
-                  alt={selectedProject.title}
-                  fill
-                  className="object-cover"
-                  unoptimized
-                />
-                {selectedProject.liveLink && selectedProject.liveLink !== 'https://' && (
-                  <a
-                    href={selectedProject.liveLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="absolute bottom-4 right-4 bg-white/95 backdrop-blur-md hover:bg-white text-slate-900 px-4 py-2 rounded-xl text-xs font-bold shadow-lg flex items-center gap-1.5 transition-all border border-slate-200"
-                  >
-                    <span>Visit Live Project</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
-
-              {/* Key Results / Metrics Grid */}
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-5 rounded-2xl bg-blue-50/70 border border-blue-100">
-                  <div className="text-3xl sm:text-4xl font-black text-slate-900 font-mono tracking-tight">
-                    {selectedProject.metric1.value}
-                  </div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-blue-700 mt-1">
-                    {selectedProject.metric1.label}
-                  </div>
-                </div>
-
-                <div className="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
-                  <div className="text-3xl sm:text-4xl font-black text-blue-600 font-mono tracking-tight">
-                    {selectedProject.metric2.value}
-                  </div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-indigo-700 mt-1">
-                    {selectedProject.metric2.label}
-                  </div>
-                </div>
-              </div>
-
-              {/* Key Deliverables */}
-              {selectedProject.deliverables && selectedProject.deliverables.length > 0 && (
-                <div>
-                  <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
-                    Key Deliverables Provided
-                  </h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    {selectedProject.deliverables.map((item, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs font-semibold text-slate-800"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
-                        <span>{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+            <div className="p-7 sm:p-9">
+              {selectedProject.client && (
+                <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-blue-700">
+                  {selectedProject.client}
+                </p>
               )}
-
-              {/* In-Depth Story & Strategy Breakdown */}
-              <div>
-                <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-3">
-                  Problem, Strategy & Execution Breakdown
-                </h4>
-                <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 leading-relaxed font-sans space-y-3">
-                  <p>{selectedProject.fullDetails || selectedProject.description}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Modal Bottom Action Bar */}
-            <div className="p-6 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="text-xs text-slate-600 text-center sm:text-left font-medium">
-                Want predictable ROAS & sales scaling for your brand?
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
-                <a
-                  href={`https://wa.me/8801629105607?text=${encodeURIComponent(
-                    `Hi Tajul, I saw your case study on "${selectedProject.title}". I want to achieve similar results for my business.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-all whitespace-nowrap"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Discuss Similar Project on WhatsApp</span>
-                </a>
-
+              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                {selectedProject.title}
+              </h3>
+              <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-[#f6f7fb] p-5">
+                {[selectedProject.metric1, selectedProject.metric2].map((metric) => (
+                  <div key={metric.label}>
+                    <dd className="font-mono text-3xl font-extrabold tracking-tight text-slate-900">
+                      {metric.value}
+                    </dd>
+                    <dt className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-500">
+                      {metric.label}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-6 text-sm leading-relaxed text-slate-600 sm:text-base">
+                {selectedProject.fullDetails || selectedProject.description}
+              </p>
+              {selectedProject.deliverables && selectedProject.deliverables.length > 0 && (
+                <>
+                  <h4 className="mt-7 text-sm font-extrabold uppercase tracking-wider text-slate-900">
+                    What was delivered
+                  </h4>
+                  <ul className="mt-3 space-y-2.5 text-sm font-semibold text-slate-600">
+                    {selectedProject.deliverables.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5">
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <div className="mt-8 flex flex-wrap gap-3">
                 <button
-                  type="button"
                   onClick={() => {
                     const title = selectedProject.title;
                     setSelectedProject(null);
                     openModalWithPackage(`Consultation on ${title}`);
                   }}
-                  className="w-full sm:w-auto px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md transition-all whitespace-nowrap"
+                  className="btn-primary flex-1"
                 >
-                  <span>Book Free Strategy Call</span>
-                  <ArrowRight className="w-4 h-4" />
+                  I Want Results Like This
+                  <ArrowRight className="h-4 w-4" />
                 </button>
+                <a
+                  href={`https://wa.me/${phoneDigits}?text=${encodeURIComponent(
+                    `Hi Tajul, I saw your case study "${selectedProject.title}". I want to achieve similar results for my business.`
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost-light"
+                >
+                  <MessageSquare className="h-4 w-4 text-emerald-600" />
+                  WhatsApp
+                </a>
               </div>
             </div>
           </div>

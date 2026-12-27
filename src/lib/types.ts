@@ -159,7 +159,7 @@ export const defaultSiteContent: SiteContent = {
         "Server-Side Meta CAPI Tracking Setup",
         "Daily Budget Optimization & Scaling"
       ],
-      image: "/images/case_ecommerce.png",
+      image: "/images/case_fashion.jpg",
       metric1: { label: "Revenue Growth", value: "+240%" },
       metric2: { label: "Blended ROAS", value: "4.2x" }
     },
@@ -178,7 +178,7 @@ export const defaultSiteContent: SiteContent = {
         "Server-Side Google Ads Conversion Tracking",
         "High-Converting Value Proposition Page"
       ],
-      image: "/images/case_saas.png",
+      image: "/images/case_b2b.jpg",
       metric1: { label: "Qualified Leads", value: "+160%" },
       metric2: { label: "CPA Reduction", value: "-60%" }
     },
@@ -196,9 +196,22 @@ export const defaultSiteContent: SiteContent = {
         "Deep App-Linking & Play Store Funnel",
         "A/B Testing Creative Hooks & Call-to-Actions"
       ],
-      image: "/images/case_app.png",
+      image: "/images/case_fitness.jpg",
       metric1: { label: "Installs Growth", value: "+300%" },
       metric2: { label: "Cost Per Install", value: "$2.10" }
     }
   ]
 };
+
+// Older CMS content may still reference the previous generated case-study
+// artwork. Map those paths to the current photography so every surface
+// (homepage, case studies, admin previews) shows the realistic images.
+const CASE_IMAGE_REMAP: Record<string, string> = {
+  "/images/case_ecommerce.png": "/images/case_fashion.jpg",
+  "/images/case_saas.png": "/images/case_b2b.jpg",
+  "/images/case_app.png": "/images/case_fitness.jpg",
+};
+
+export function resolveCaseImage(src: string): string {
+  return CASE_IMAGE_REMAP[src] ?? src;
+}

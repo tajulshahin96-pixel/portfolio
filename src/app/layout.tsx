@@ -62,9 +62,9 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/tazul_shahin.png",
-        width: 800,
-        height: 1000,
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
         alt: "Tajul Shahin - Digital Marketing Expert in Bangladesh",
       },
     ],
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     title:
       "Tajul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
     description: SITE_DESCRIPTION,
-    images: ["/images/tazul_shahin.png"],
+    images: ["/og-image.png"],
   },
   icons: {
     icon: [
