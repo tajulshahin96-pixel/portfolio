@@ -6,7 +6,7 @@ import Link from "next/link";
 import { notFound, useParams } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { SiteContent, CaseStudyItem, defaultSiteContent } from "@/lib/types";
+import { SiteContent, CaseStudyItem, defaultSiteContent, resolveCaseImage } from "@/lib/types";
 import {
   TrendingUp,
   Target,
@@ -180,7 +180,7 @@ export default function CaseStudyDetailPage({
           {/* Featured Visual Showcase */}
           <div className="relative h-[320px] sm:h-[460px] rounded-3xl overflow-hidden shadow-lg border border-slate-200/80 mb-14 bg-slate-100">
             <Image
-              src={cs.image}
+              src={resolveCaseImage(cs.image)}
               alt={cs.title}
               fill
               className="object-cover"

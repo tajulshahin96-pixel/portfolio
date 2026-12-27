@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { SiteContent, CaseStudyItem, defaultSiteContent } from "@/lib/types";
+import { SiteContent, CaseStudyItem, defaultSiteContent, resolveCaseImage } from "@/lib/types";
 import {
   TrendingUp,
   Target,
@@ -136,7 +136,7 @@ export default function CaseStudiesPage() {
                 {/* Image Banner */}
                 <div className="relative h-60 overflow-hidden bg-slate-100">
                   <Image
-                    src={cs.image}
+                    src={resolveCaseImage(cs.image)}
                     alt={cs.title}
                     fill
                     className="object-cover group-hover:scale-105 transition-transform duration-700"

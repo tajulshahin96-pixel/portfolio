@@ -47,17 +47,22 @@ export default function ClientsPage() {
       />
       <SiteHeader />
       <main>
-        <section className="pt-36 pb-4 sm:pt-40 bg-[#F8FAFC]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" className="text-sm text-slate-500 font-semibold mb-6">
-              <Link href="/" className="hover:text-blue-700">Home</Link>
-              <span className="mx-2">/</span>
-              <span className="text-slate-800">Clients</span>
+        <section className="hero-dark relative overflow-hidden pb-16 pt-36 text-white sm:pt-44">
+          <div aria-hidden className="bg-grid-dark absolute inset-0" />
+          <div className="container-x relative">
+            <nav aria-label="Breadcrumb" className="mb-7 text-sm font-semibold text-slate-400">
+              <Link href="/" className="transition-colors hover:text-white">Home</Link>
+              <span className="mx-2 text-slate-600">/</span>
+              <span className="text-slate-200">Clients</span>
             </nav>
-            <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight max-w-3xl">
-              Live Client Work You Can <span className="text-blue-600">Verify Yourself</span>
+            <span className="eyebrow eyebrow-dark">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
+              {clientWork.length} live brands
+            </span>
+            <h1 className="mt-6 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+              Live client work you can <span className="text-gradient">verify yourself</span>
             </h1>
-            <p className="text-slate-600 text-lg mt-4 max-w-2xl leading-relaxed">
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-300">
               Every card below links to a real, live website or Facebook page. Open them,
               check the work, then decide. That is how hiring a marketer should feel.
             </p>
@@ -66,23 +71,21 @@ export default function ClientsPage() {
 
         <LiveClientWork />
 
-        <section className="py-20 bg-white border-t border-slate-200">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
-              Want your brand on this page?
+        <section className="hero-dark relative overflow-hidden py-20 text-white sm:py-24">
+          <div aria-hidden className="bg-grid-dark absolute inset-0" />
+          <div className="container-x relative text-center">
+            <h2 className="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight sm:text-4xl">
+              Want your brand <span className="text-gradient">on this page?</span>
             </h2>
-            <p className="text-slate-600 mt-3 leading-relaxed">
+            <p className="mx-auto mt-4 max-w-xl leading-relaxed text-slate-300">
               Get a free audit of your ad account, landing page and tracking setup — and a
               clear plan for what to fix first.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 mt-7 px-7 py-3.5 rounded-full primary-gradient-bg text-white font-bold shadow-lg hover:opacity-90 transition-opacity"
-            >
+            <Link href="/contact" className="btn-primary mt-8">
               Book a Free Audit
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            <p className="text-xs text-slate-400 mt-6">
+            <p className="mt-6 text-xs text-slate-500">
               Client names and links shown with the work live at {SITE_URL.replace("https://www.", "")}.
             </p>
           </div>

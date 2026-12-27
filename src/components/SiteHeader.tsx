@@ -1,17 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  Menu,
-  X,
-  ArrowRight,
-  Phone,
-  Sparkles,
-  ShieldCheck,
-  MessageSquare,
-} from "lucide-react";
+import { Menu, X, ArrowRight, MessageSquare } from "lucide-react";
 
 interface SiteHeaderProps {
   phone?: string;
@@ -19,7 +11,15 @@ interface SiteHeaderProps {
 
 export default function SiteHeader({ phone = "+8801629105607" }: SiteHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const navLinks = [
     { label: "Home", href: "/" },
@@ -27,7 +27,7 @@ export default function SiteHeader({ phone = "+8801629105607" }: SiteHeaderProps
     { label: "Packages", href: "/packages" },
     { label: "Clients", href: "/clients" },
     { label: "Case Studies", href: "/case-studies" },
-    { label: "Contact & Audit", href: "/contact" },
+    { label: "Contact", href: "/contact" },
   ];
 
   const isActive = (href: string) => {
@@ -35,96 +35,99 @@ export default function SiteHeader({ phone = "+8801629105607" }: SiteHeaderProps
     return pathname?.startsWith(href);
   };
 
+  const whatsappHref = `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+    "Hi Tajul, I am visiting your portfolio and want to discuss a complete ads & website solution for my business."
+  )}`;
+
   return (
-    <header className="fixed top-0 left-0 w-full z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center h-20">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3 shrink-0 group">
-          <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm group-hover:scale-105 transition-transform">
-            TS
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-lg font-black tracking-tight text-slate-900 whitespace-nowrap">
-              TAJUL <span className="text-blue-600">SHAHIN</span>
+    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div
+        className={`mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 rounded-2xl border px-4 transition-all duration-300 sm:px-5 ${
+          scrolled
+            ? "border-white/15 bg-[#070c1a]/90 shadow-[0_18px_40px_-16px_rgba(2,6,23,0.65)] backdrop-blur-xl"
+            : "border-white/10 bg-[#070c1a]/70 backdrop-blur-lg"
+        }`}
+      >
+        {/* Brand */}
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Tajul Shahin — home">
+          <img src="/logo.svg" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl" />
+          <span className="leading-none">
+            <span className="block text-[15px] font-black tracking-tight text-white">
+              TAJUL <span className="text-gradient">SHAHIN</span>
             </span>
-            <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[10px] font-mono font-bold tracking-wider uppercase border border-blue-200/60 whitespace-nowrap">
+            <span className="mt-1 hidden font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400 sm:block">
               Performance Marketer
             </span>
-          </div>
+          </span>
         </Link>
 
-        {/* Minimal Clean Desktop Nav Menu */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-bold">
+        {/* Desktop nav */}
+        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
           {navLinks.map((link) => {
             const active = isActive(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`py-1.5 transition-all whitespace-nowrap relative ${
+                aria-current={active ? "page" : undefined}
+                className={`rounded-full px-3.5 py-2 text-sm font-bold transition-colors ${
                   active
-                    ? "text-blue-600 font-extrabold"
-                    : "text-slate-600 hover:text-blue-600"
+                    ? "bg-white/10 text-white"
+                    : "text-slate-300 hover:bg-white/5 hover:text-white"
                 }`}
               >
-                <span>{link.label}</span>
-                {active && (
-                  <span className="absolute -bottom-1.5 left-0 w-full h-0.5 bg-blue-600 rounded-full" />
-                )}
+                {link.label}
               </Link>
             );
           })}
         </nav>
 
-        {/* Desktop Header Action Buttons */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* Actions */}
+        <div className="hidden items-center gap-2.5 md:flex">
           <a
-            href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-              "Hi Tajul, I am visiting your portfolio and want to discuss a complete ads & website solution for my business."
-            )}`}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100/80 px-3.5 py-2.5 rounded-xl border border-emerald-200/80 transition-all shadow-2xs whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-4 py-2.5 text-xs font-extrabold text-emerald-300 transition-colors hover:bg-emerald-400/20"
           >
-            <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>WhatsApp</span>
+            <MessageSquare className="h-3.5 w-3.5" />
+            WhatsApp
           </a>
-
           <Link
             href="/contact"
-            className="primary-gradient-bg text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs glow-button flex items-center gap-1.5 whitespace-nowrap"
+            className="primary-gradient-bg glow-button inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-extrabold text-white"
           >
-            <span>Book Strategy Call</span>
-            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+            Book Strategy Call
+            <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        {/* Mobile Menu Button */}
-        <div className="flex md:hidden items-center gap-2">
+        {/* Mobile controls */}
+        <div className="flex items-center gap-2 md:hidden">
           <a
-            href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}`}
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200"
-            title="Chat on WhatsApp"
+            className="rounded-xl border border-emerald-400/30 bg-emerald-400/10 p-2.5 text-emerald-300"
+            aria-label="Chat on WhatsApp"
           >
-            <Phone className="w-4 h-4" />
+            <MessageSquare className="h-4 w-4" />
           </a>
-
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-100"
-            aria-label="Toggle menu"
+            className="rounded-xl border border-white/15 bg-white/5 p-2.5 text-white"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Navigation */}
+      {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-slate-200 bg-white/98 backdrop-blur-xl px-4 py-6 shadow-xl animate-fade-in space-y-4">
-          <nav className="flex flex-col space-y-2">
+        <div className="mx-auto mt-2 max-w-7xl rounded-2xl border border-white/12 bg-[#070c1a]/97 p-4 shadow-2xl backdrop-blur-xl md:hidden">
+          <nav className="flex flex-col gap-1" aria-label="Mobile">
             {navLinks.map((link) => {
               const active = isActive(link.href);
               return (
@@ -132,37 +135,34 @@ export default function SiteHeader({ phone = "+8801629105607" }: SiteHeaderProps
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center justify-between p-3 rounded-xl font-bold text-sm ${
-                    active
-                      ? "bg-blue-50 text-blue-700 border border-blue-200/60"
-                      : "text-slate-700 hover:bg-slate-50"
+                  aria-current={active ? "page" : undefined}
+                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-bold ${
+                    active ? "bg-white/10 text-white" : "text-slate-300 hover:bg-white/5"
                   }`}
                 >
-                  <span>{link.label}</span>
-                  <ArrowRight className="w-4 h-4 opacity-50" />
+                  {link.label}
+                  <ArrowRight className="h-4 w-4 opacity-50" />
                 </Link>
               );
             })}
           </nav>
-
-          <div className="pt-4 border-t border-slate-100 space-y-2.5">
+          <div className="mt-4 space-y-2.5 border-t border-white/10 pt-4">
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full primary-gradient-bg text-white font-bold py-3 rounded-xl text-center text-xs flex items-center justify-center gap-2 shadow-xs"
+              className="primary-gradient-bg flex w-full items-center justify-center gap-2 rounded-full py-3.5 text-sm font-extrabold text-white"
             >
-              <span>Book Free Strategy Call</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              Book Free Strategy Call
+              <ArrowRight className="h-4 w-4" />
             </Link>
-
             <a
-              href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}`}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-emerald-50 text-emerald-800 font-bold text-xs border border-emerald-200/80"
+              className="flex w-full items-center justify-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 py-3.5 text-sm font-extrabold text-emerald-300"
             >
-              <Phone className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Direct WhatsApp (+8801629105607)</span>
+              <MessageSquare className="h-4 w-4" />
+              Chat on WhatsApp
             </a>
           </div>
         </div>

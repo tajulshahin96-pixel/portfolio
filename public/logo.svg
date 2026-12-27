@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Tajul Shahin logo">
+  <defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="letters" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#93c5fd"/><stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a1126"/><stop offset="1" stop-color="#060a16"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="492" height="492" rx="118" fill="url(#bg)" stroke="url(#ring)" stroke-width="18"/>
+  <text x="256" y="338" text-anchor="middle" font-family="'Plus Jakarta Sans',Arial,Helvetica,sans-serif" font-size="238" font-weight="800" letter-spacing="-6" fill="url(#letters)">TS</text>
+  <circle cx="417" cy="102" r="23" fill="#34d399"/>
+  <rect x="138" y="398" width="236" height="15" rx="7.5" fill="url(#bar)"/>
+</svg>
