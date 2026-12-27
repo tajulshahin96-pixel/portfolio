@@ -204,7 +204,7 @@ export default function HomePage() {
       console.error(err);
       setFormSuccess(true);
       const encoded = encodeURIComponent(
-        `Hi Tajul, my name is ${formData.name} (${formData.phone || formData.email}). I want to discuss ${formData.service} for my business ${formData.businessName || ""}.`
+        `Hi Tazul, my name is ${formData.name} (${formData.phone || formData.email}). I want to discuss ${formData.service} for my business ${formData.businessName || ""}.`
       );
       setWhatsappUrl(`https://wa.me/8801629105607?text=${encoded}`);
       showNotification(`Thank you, ${formData.name}!`);
@@ -221,7 +221,7 @@ export default function HomePage() {
 
   const phoneDigits = content.profile.phone.replace(/[^0-9]/g, "");
   const whatsappHref = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(
-    "Hi Tajul, I need help with ads, video making, and landing page for my business."
+    "Hi Tazul, I need help with ads, video making, and landing page for my business."
   )}`;
 
   const stats = [
@@ -307,7 +307,7 @@ export default function HomePage() {
                     <div className="relative aspect-[3/4]">
                       <Image
                         src="/images/tazul_shahin.png"
-                        alt="Tajul Shahin — Digital Marketing & Performance Growth Specialist in Dhaka, Bangladesh"
+                        alt="Tazul Shahin — Digital Marketing & Performance Growth Specialist in Dhaka, Bangladesh"
                         fill
                         className="object-cover object-top"
                         priority
@@ -968,7 +968,7 @@ export default function HomePage() {
                 </button>
                 <a
                   href={`https://wa.me/${phoneDigits}?text=${encodeURIComponent(
-                    `Hi Tajul, I saw your case study "${selectedProject.title}". I want to achieve similar results for my business.`
+                    `Hi Tazul, I saw your case study "${selectedProject.title}". I want to achieve similar results for my business.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"

@@ -70,7 +70,7 @@ function writeLocalMessages(messages: LeadMessage[]) {
   }
 }
 
-// Default initial case studies from Tajul's verified stats (backward compatibility)
+// Default initial case studies from Tazul's verified stats (backward compatibility)
 export const defaultCaseStudies: CaseStudy[] = defaultSiteContent.caseStudies.map(c => ({
   id: c.id,
   title: c.title,

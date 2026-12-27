@@ -5,7 +5,7 @@ import { Resend } from 'resend';
 const resendApiKey = process.env.RESEND_API_KEY;
 const resend = resendApiKey ? new Resend(resendApiKey) : null;
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'tajulshahin96@gmail.com';
-const SENDER_EMAIL = process.env.SENDER_EMAIL || 'Tajul Shahin <onboarding@resend.dev>';
+const SENDER_EMAIL = process.env.SENDER_EMAIL || 'Tazul Shahin <onboarding@resend.dev>';
 
 export async function POST(req: NextRequest) {
   try {
@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
           html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background-color: #ffffff;">
               <div style="background: linear-gradient(135deg, #2563eb, #4f46e5); padding: 20px; border-radius: 8px; color: #ffffff;">
-                <h2 style="margin: 0; font-size: 20px;">New Client Inquiry — Tajul Shahin</h2>
+                <h2 style="margin: 0; font-size: 20px;">New Client Inquiry — Tazul Shahin</h2>
                 <p style="margin: 6px 0 0; opacity: 0.9; font-size: 13px;">High-value lead received through portfolio website</p>
               </div>
               <div style="padding: 20px 0; border-bottom: 1px solid #e2e8f0; line-height: 1.6;">
@@ -80,13 +80,13 @@ export async function POST(req: NextRequest) {
 
     // Build direct WhatsApp link for the user
     const waText = encodeURIComponent(
-      `Hello Tajul! My name is ${name}. I just submitted an inquiry on your website regarding "${service || 'Growth Marketing'}". Ad budget: ${budget || 'To discuss'}. Let's connect!`
+      `Hello Tazul! My name is ${name}. I just submitted an inquiry on your website regarding "${service || 'Growth Marketing'}". Ad budget: ${budget || 'To discuss'}. Let's connect!`
     );
     const whatsappRedirect = `https://wa.me/8801629105607?text=${waText}`;
 
     return NextResponse.json({
       success: true,
-      message: `Thank you, ${name}! Your growth strategy inquiry has been received. Tajul Shahin will review your goals and reach out promptly.`,
+      message: `Thank you, ${name}! Your growth strategy inquiry has been received. Tazul Shahin will review your goals and reach out promptly.`,
       whatsappRedirect,
       leadId: saved.id,
     });

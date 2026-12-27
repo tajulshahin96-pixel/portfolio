@@ -45,10 +45,10 @@ export default function SiteFooter({
         <div className="grid gap-12 border-b border-slate-200 pb-14 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
           <div className="lg:col-span-5">
-            <Link href="/" className="inline-flex items-center gap-3" aria-label="Tajul Shahin — home">
+            <Link href="/" className="inline-flex items-center gap-3" aria-label="Tazul Shahin — home">
               <img src="/logo.svg" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl" />
               <span className="text-lg font-black tracking-tight text-slate-900">
-                TAJUL <span className="text-gradient-light">SHAHIN</span>
+                TAZUL <span className="text-gradient-light">SHAHIN</span>
               </span>
             </Link>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-600">
@@ -131,7 +131,7 @@ export default function SiteFooter({
 
         <div className="flex flex-col items-center justify-between gap-4 pt-8 text-xs font-medium text-slate-500 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Tajul Shahin. All rights reserved. Performance
+            © {new Date().getFullYear()} Tazul Shahin. All rights reserved. Performance
             marketing &amp; web development.
           </p>
           <div className="flex items-center gap-4">

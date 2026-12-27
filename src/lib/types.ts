@@ -61,7 +61,7 @@ export interface LeadMessage {
 
 export const defaultSiteContent: SiteContent = {
   profile: {
-    name: "Tajul Shahin",
+    name: "Tazul Shahin",
     title: "Digital Marketing & Performance Growth Specialist",
     tagline: "Helping Bangladesh & Global Businesses Scale Profitably",
     headline: "Scaling Businesses With High-Converting Ads & Complete Sales Funnels.",

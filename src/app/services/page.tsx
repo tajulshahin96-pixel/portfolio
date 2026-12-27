@@ -428,7 +428,7 @@ export default function ServicesPage() {
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://wa.me/8801629105607?text=Hi%20Tajul,%20I%20am%20interested%20in%20your%20full-stack%20marketing%20and%20landing%20page%20services."
+              href="https://wa.me/8801629105607?text=Hi%20Tazul,%20I%20am%20interested%20in%20your%20full-stack%20marketing%20and%20landing%20page%20services."
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg flex items-center gap-2 transition-all"

@@ -212,7 +212,7 @@ export default function CaseStudyDetailPage({
                     The Challenge
                   </span>
                   <h2 className="text-2xl font-black text-slate-900">
-                    What Was Broken Before Tajul Stepped In
+                    What Was Broken Before Tazul Stepped In
                   </h2>
                 </div>
               </div>
@@ -418,14 +418,14 @@ export default function CaseStudyDetailPage({
 
                 <a
                   href={`https://wa.me/${content.profile.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                    `Hi Tajul, I reviewed your case study "${cs.title}" and want to discuss similar growth for my store.`
+                    `Hi Tazul, I reviewed your case study "${cs.title}" and want to discuss similar growth for my store.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm px-6 py-3.5 rounded-xl transition-all flex items-center gap-2"
                 >
                   <Phone className="w-4 h-4" />
-                  <span>WhatsApp Tajul</span>
+                  <span>WhatsApp Tazul</span>
                 </a>
               </div>
             </div>

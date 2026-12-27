@@ -84,7 +84,7 @@ export default function ContactPage() {
       // Fallback
       setSubmitted(true);
       const encoded = encodeURIComponent(
-        `Hi Tajul, my name is ${formData.name} (${formData.phone || formData.email}). I want to book a free growth audit for my brand ${formData.businessName || ""}. Package: ${formData.service}.`
+        `Hi Tazul, my name is ${formData.name} (${formData.phone || formData.email}). I want to book a free growth audit for my brand ${formData.businessName || ""}. Package: ${formData.service}.`
       );
       setWhatsappUrl(`https://wa.me/8801629105607?text=${encoded}`);
     } finally {
@@ -128,11 +128,11 @@ export default function ContactPage() {
                   </div>
                   <h3 className="text-2xl font-black mb-3">Direct WhatsApp Discussion</h3>
                   <p className="text-emerald-100 text-sm leading-relaxed mb-6">
-                    Prefer direct chat? Send a WhatsApp message to Tajul Shahin to discuss your brand&apos;s goals immediately.
+                    Prefer direct chat? Send a WhatsApp message to Tazul Shahin to discuss your brand&apos;s goals immediately.
                   </p>
                   <a
                     href={`https://wa.me/${content.profile.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                      "Hi Tajul, I am reaching out from your portfolio and would like to audit my store/ads."
+                      "Hi Tazul, I am reaching out from your portfolio and would like to audit my store/ads."
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -254,7 +254,7 @@ export default function ContactPage() {
                       Audit Request Received!
                     </h3>
                     <p className="text-slate-600 max-w-md mx-auto text-sm leading-relaxed mb-8">
-                      Thank you, <span className="font-bold text-slate-900">{formData.name}</span>. Tajul will review your store details and contact you within 2 to 4 business hours.
+                      Thank you, <span className="font-bold text-slate-900">{formData.name}</span>. Tazul will review your store details and contact you within 2 to 4 business hours.
                     </p>
 
                     {whatsappUrl && (

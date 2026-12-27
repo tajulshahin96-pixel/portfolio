@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Facebook Ads Expert in Bangladesh",
   description:
-    "Hire a Facebook & Meta ads expert in Bangladesh. Tajul Shahin manages $1M+ in ad spend for e-commerce and f-commerce brands with structured campaigns, video creatives and CAPI tracking at 4.2x average ROAS.",
+    "Hire a Facebook & Meta ads expert in Bangladesh. Tazul Shahin manages $1M+ in ad spend for e-commerce and f-commerce brands with structured campaigns, video creatives and CAPI tracking at 4.2x average ROAS.",
   path: "/facebook-ads-expert-bangladesh",
   keywords: [
     "facebook ads expert in bangladesh",
@@ -30,7 +30,7 @@ export default function FacebookAdsExpertBangladeshPage() {
           Whole Funnel
         </>
       }
-      intro="I am Tajul Shahin, a Meta ads expert in Bangladesh helping e-commerce and f-commerce brands turn Facebook and Instagram ads into predictable orders. With $1M+ in ad spend managed, 100+ projects delivered and a 4.2x average blended ROAS, I combine structured campaign management with scroll-stopping video creatives, fast COD landing pages and server-side CAPI tracking — so every taka of budget is measured and optimized."
+      intro="I am Tazul Shahin, a Meta ads expert in Bangladesh helping e-commerce and f-commerce brands turn Facebook and Instagram ads into predictable orders. With $1M+ in ad spend managed, 100+ projects delivered and a 4.2x average blended ROAS, I combine structured campaign management with scroll-stopping video creatives, fast COD landing pages and server-side CAPI tracking — so every taka of budget is measured and optimized."
       serviceName="Facebook & Meta Ads Management in Bangladesh"
       serviceDescription="Facebook and Instagram (Meta) ads management for Bangladesh and global e-commerce brands: campaign structure, audience research, video creatives, landing pages and server-side CAPI tracking."
       sections={[

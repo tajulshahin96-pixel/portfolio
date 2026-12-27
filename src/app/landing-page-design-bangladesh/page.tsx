@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Landing Page Design in Bangladesh",
   description:
-    "High-converting COD landing page design in Bangladesh: sub-second mobile load, 1-click Cash on Delivery order form, bKash/Nagad checkout and Meta CAPI tracking built in. By Tajul Shahin, Dhaka.",
+    "High-converting COD landing page design in Bangladesh: sub-second mobile load, 1-click Cash on Delivery order form, bKash/Nagad checkout and Meta CAPI tracking built in. By Tazul Shahin, Dhaka.",
   path: "/landing-page-design-bangladesh",
   keywords: [
     "landing page design bangladesh",

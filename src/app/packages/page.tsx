@@ -98,7 +98,7 @@ export default function PackagesPage() {
             </a>
 
             <a
-              href="https://wa.me/8801629105607?text=Hi%20Tajul,%20I%20want%20to%20consult%20about%20your%20growth%20packages%20for%20my%20business."
+              href="https://wa.me/8801629105607?text=Hi%20Tazul,%20I%20want%20to%20consult%20about%20your%20growth%20packages%20for%20my%20business."
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm px-6 py-3.5 rounded-xl border border-slate-300 shadow-2xs flex items-center gap-2 transition-colors"
