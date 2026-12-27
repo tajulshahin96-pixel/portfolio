@@ -36,7 +36,7 @@ export default function SiteHeader({ phone = "+8801629105607" }: SiteHeaderProps
   };
 
   const whatsappHref = `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-    "Hi Tajul, I am visiting your portfolio and want to discuss a complete ads & website solution for my business."
+    "Hi Tazul, I am visiting your portfolio and want to discuss a complete ads & website solution for my business."
   )}`;
 
   return (
@@ -49,11 +49,11 @@ export default function SiteHeader({ phone = "+8801629105607" }: SiteHeaderProps
         }`}
       >
         {/* Brand */}
-        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Tajul Shahin — home">
+        <Link href="/" className="flex shrink-0 items-center gap-3" aria-label="Tazul Shahin — home">
           <img src="/logo.svg" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl" />
           <span className="leading-none">
             <span className="block text-[15px] font-black tracking-tight text-slate-900">
-              TAJUL <span className="text-gradient-light">SHAHIN</span>
+              TAZUL <span className="text-gradient-light">SHAHIN</span>
             </span>
             <span className="mt-1 hidden font-mono text-[9px] font-bold uppercase tracking-[0.18em] text-slate-500 sm:block">
               Performance Marketer

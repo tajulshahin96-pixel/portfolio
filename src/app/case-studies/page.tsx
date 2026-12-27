@@ -304,7 +304,7 @@ export default function CaseStudiesPage() {
 
             <a
               href={`https://wa.me/${content.profile.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                "Hi Tajul, I reviewed your case studies and would like to audit my store/ads."
+                "Hi Tazul, I reviewed your case studies and would like to audit my store/ads."
               )}`}
               target="_blank"
               rel="noopener noreferrer"

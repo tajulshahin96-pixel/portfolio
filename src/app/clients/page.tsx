@@ -12,7 +12,7 @@ import { clientWork } from "@/lib/clients";
 export const metadata: Metadata = pageMetadata({
   title: "Live Client Work & Portfolio",
   description:
-    "Real brands Tajul Shahin works with right now — live websites, COD landing pages and Facebook pages for fashion, e-commerce, kitchen products and service businesses in Bangladesh. Click through and verify.",
+    "Real brands Tazul Shahin works with right now — live websites, COD landing pages and Facebook pages for fashion, e-commerce, kitchen products and service businesses in Bangladesh. Click through and verify.",
   path: "/clients",
   keywords: [
     "digital marketing portfolio bangladesh",
@@ -26,7 +26,7 @@ export default function ClientsPage() {
   const itemListSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Live client work by Tajul Shahin",
+    name: "Live client work by Tazul Shahin",
     itemListElement: clientWork.map((client, i) => ({
       "@type": "ListItem",
       position: i + 1,

@@ -1,6 +1,6 @@
-// Real campaign results shared by Tajul Shahin (2026-12-28), read from his
+// Real campaign results shared by Tazul Shahin (2026-12-28), read from his
 // ad account for the last 90 days. Only these verified numbers are shown;
-// do not add metrics without a fresh verified read and Tajul's approval.
+// do not add metrics without a fresh verified read and Tazul's approval.
 const results = [
   {
     brand: "Fashion Door",

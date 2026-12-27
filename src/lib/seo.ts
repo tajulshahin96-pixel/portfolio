@@ -40,7 +40,7 @@ export function pageMetadata({
           url: "/images/tazul_shahin.png",
           width: 800,
           height: 1000,
-          alt: "Tajul Shahin - Digital Marketing Expert in Bangladesh",
+          alt: "Tazul Shahin - Digital Marketing Expert in Bangladesh",
         },
       ],
     },

@@ -8,7 +8,7 @@ export interface ClientWork {
   status: "Active Client" | "Live Project";
 }
 
-// Real client work shared by Tajul Shahin (2026-12-27). Website and page
+// Real client work shared by Tazul Shahin (2026-12-27). Website and page
 // names verified from the live sites/pages. No results are claimed here;
 // add a `result` only when the client has approved sharing real numbers.
 export const clientWork: ClientWork[] = [

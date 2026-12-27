@@ -14,13 +14,13 @@ export async function generateMetadata({
     return pageMetadata({
       title: "Case Study",
       description:
-        "Client growth case studies from Tajul Shahin: Meta & Google Ads, COD landing pages and server-side CAPI tracking results.",
+        "Client growth case studies from Tazul Shahin: Meta & Google Ads, COD landing pages and server-side CAPI tracking results.",
       path: `/case-studies/${id}`,
     });
   }
 
   return pageMetadata({
-    title: { absolute: `${caseStudy.title} - ${caseStudy.category} Case Study | Tajul Shahin` },
+    title: { absolute: `${caseStudy.title} - ${caseStudy.category} Case Study | Tazul Shahin` },
     description: caseStudy.description,
     path: `/case-studies/${caseStudy.id}`,
     keywords: [

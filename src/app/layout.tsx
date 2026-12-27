@@ -18,18 +18,18 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 const SITE_DESCRIPTION =
-  "Digital marketing expert in Dhaka, Bangladesh. Tajul Shahin scales e-commerce brands with Meta & Google Ads, video creatives, COD landing pages and server-side CAPI tracking.";
+  "Digital marketing expert in Dhaka, Bangladesh. Tazul Shahin scales e-commerce brands with Meta & Google Ads, video creatives, COD landing pages and server-side CAPI tracking.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Tajul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
-    template: "%s | Tajul Shahin",
+      "Tazul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
+    template: "%s | Tazul Shahin",
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "Tajul Shahin",
+    "Tazul Shahin",
     "digital marketing expert in Bangladesh",
     "digital marketing expert in Dhaka",
     "facebook ads expert in Bangladesh",
@@ -42,9 +42,9 @@ export const metadata: Metadata = {
     "ecommerce marketing Bangladesh",
     "sales funnel expert",
   ],
-  authors: [{ name: "Tajul Shahin", url: SITE_URL }],
-  creator: "Tajul Shahin",
-  publisher: "Tajul Shahin",
+  authors: [{ name: "Tazul Shahin", url: SITE_URL }],
+  creator: "Tazul Shahin",
+  publisher: "Tazul Shahin",
   alternates: {
     canonical: "/",
   },
@@ -56,23 +56,23 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "/",
-    siteName: "Tajul Shahin",
+    siteName: "Tazul Shahin",
     title:
-      "Tajul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
+      "Tazul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
     description: SITE_DESCRIPTION,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Tajul Shahin - Digital Marketing Expert in Bangladesh",
+        alt: "Tazul Shahin - Digital Marketing Expert in Bangladesh",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
     title:
-      "Tajul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
+      "Tazul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
     description: SITE_DESCRIPTION,
     images: ["/og-image.png"],
   },
@@ -94,7 +94,7 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
-      name: "Tajul Shahin",
+      name: "Tazul Shahin",
       description: SITE_DESCRIPTION,
       publisher: { "@id": `${SITE_URL}/#person` },
       inLanguage: "en",
@@ -102,7 +102,7 @@ const jsonLd = {
     {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
-      name: "Tajul Shahin",
+      name: "Tazul Shahin",
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/images/tazul_shahin.png`,
       jobTitle: "Digital Marketing Expert & Web Developer",
@@ -135,7 +135,7 @@ const jsonLd = {
     {
       "@type": "ProfessionalService",
       "@id": `${SITE_URL}/#service`,
-      name: "Tajul Shahin - Digital Marketing & Web Development",
+      name: "Tazul Shahin - Digital Marketing & Web Development",
       url: `${SITE_URL}/`,
       image: `${SITE_URL}/images/tazul_shahin.png`,
       description: SITE_DESCRIPTION,

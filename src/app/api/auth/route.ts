@@ -14,7 +14,7 @@ import {
 export const dynamic = "force-dynamic";
 
 const ADMIN_USER = {
-  name: "Tajul Shahin",
+  name: "Tazul Shahin",
   email: "tajulshahin96@gmail.com",
   role: "Administrator",
 };

@@ -419,7 +419,7 @@ export default function AdminPage() {
             <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center mx-auto mb-4 shadow-xl shadow-emerald-500/20 text-slate-950 font-black">
               <ShieldCheck className="w-8 h-8" />
             </div>
-            <h1 className="text-2xl font-black text-white tracking-tight">Tajul Shahin Admin</h1>
+            <h1 className="text-2xl font-black text-white tracking-tight">Tazul Shahin Admin</h1>
             <p className="text-xs text-slate-400 mt-1 font-medium">Growth Marketing Command Center & CMS</p>
           </div>
 
@@ -487,7 +487,7 @@ export default function AdminPage() {
           <div className="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
             <ShieldCheck className="w-5 h-5" />
           </div>
-          <span>Tajul Shahin Admin</span>
+          <span>Tazul Shahin Admin</span>
         </div>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -510,7 +510,7 @@ export default function AdminPage() {
               <ShieldCheck className="w-6 h-6 text-slate-950 font-bold" />
             </div>
             <div>
-              <div className="font-bold text-white text-base tracking-tight">Tajul Admin</div>
+              <div className="font-bold text-white text-base tracking-tight">Tazul Admin</div>
               <div className="text-[11px] text-emerald-400 font-medium">Control Dashboard</div>
             </div>
           </div>
@@ -569,7 +569,7 @@ export default function AdminPage() {
 
           <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/80 flex items-center justify-between">
             <div className="overflow-hidden">
-              <div className="text-xs font-bold text-white truncate">Tajul Shahin</div>
+              <div className="text-xs font-bold text-white truncate">Tazul Shahin</div>
               <div className="text-[11px] text-slate-500 truncate">tajulshahin96@gmail.com</div>
             </div>
             <button
@@ -597,7 +597,7 @@ export default function AdminPage() {
               {activeTab === 'database' && 'Backend Architecture & Database'}
             </h1>
             <p className="text-xs text-slate-400 mt-1">
-              Tajul Shahin Portfolio Management & Inquiries Pipeline
+              Tazul Shahin Portfolio Management & Inquiries Pipeline
             </p>
           </div>
 
@@ -625,7 +625,7 @@ export default function AdminPage() {
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
                   Backend & Services Operational
                 </div>
-                <h2 className="text-3xl font-extrabold text-white mb-2">Welcome back, Tajul!</h2>
+                <h2 className="text-3xl font-extrabold text-white mb-2">Welcome back, Tazul!</h2>
                 <p className="text-slate-300 text-sm leading-relaxed">
                   Manage your decoupled portfolio system, verified case studies, and live packages from your central control dashboard.
                 </p>
@@ -862,7 +862,7 @@ export default function AdminPage() {
                         {lead.phone && (
                           <a
                             href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
-                              `Hi ${lead.name}, Tajul Shahin here regarding your inquiry about ${lead.service || 'marketing services'}.`
+                              `Hi ${lead.name}, Tazul Shahin here regarding your inquiry about ${lead.service || 'marketing services'}.`
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -874,7 +874,7 @@ export default function AdminPage() {
                         )}
 
                         <a
-                          href={`mailto:${lead.email}?subject=${encodeURIComponent('Tajul Shahin - Strategy Consultation')}`}
+                          href={`mailto:${lead.email}?subject=${encodeURIComponent('Tazul Shahin - Strategy Consultation')}`}
                           className="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs font-bold flex items-center gap-1.5 transition-colors"
                         >
                           <Mail className="w-3.5 h-3.5" />
