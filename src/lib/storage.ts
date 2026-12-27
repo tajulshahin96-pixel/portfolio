@@ -191,13 +191,19 @@ export async function deleteMessage(id: string) {
 
 const CONTENT_FILE = path.join(DATA_DIR, 'content.json');
 
+function normalizePackages(content: SiteContent): SiteContent {
+  const pkgs = content?.packages || [];
+  const isCurrent = pkgs.some((x) => x.id === 'seo-complete') && pkgs.every((x) => x.category);
+  return isCurrent ? content : { ...content, packages: defaultSiteContent.packages };
+}
+
 export async function getSiteContent(): Promise<SiteContent> {
   // 1. Try reading from Postgres first
   if (pool) {
     try {
       const res = await pool.query("SELECT data FROM site_content WHERE key = 'main' LIMIT 1");
       if (res.rows && res.rows.length > 0 && res.rows[0].data) {
-        return res.rows[0].data as SiteContent;
+        return normalizePackages(res.rows[0].data as SiteContent);
       }
     } catch (err) {
       console.warn('Postgres get site_content failed, falling back to local file:', err);
@@ -209,7 +215,7 @@ export async function getSiteContent(): Promise<SiteContent> {
   if (fs.existsSync(CONTENT_FILE)) {
     try {
       const raw = fs.readFileSync(CONTENT_FILE, 'utf-8');
-      return JSON.parse(raw);
+      return normalizePackages(JSON.parse(raw));
     } catch (e) {
       console.error('Error reading local content.json:', e);
     }

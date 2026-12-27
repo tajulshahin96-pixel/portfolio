@@ -7,6 +7,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import LiveClientWork from "@/components/LiveClientWork";
 import ResultsProof from "@/components/ResultsProof";
+import PricingGroups from "@/components/PricingGroups";
 import { SiteContent, CaseStudyItem, defaultSiteContent, resolveCaseImage } from "@/lib/types";
 import {
   ArrowRight,
@@ -263,7 +264,7 @@ export default function HomePage() {
                   <button
                     onClick={() =>
                       openModalWithPackage(
-                        content.packages[1]?.name || "Complete E-Com Growth Package"
+                        "Premium Complete Marketing Management ($167 / month)"
                       )
                     }
                     className="btn-primary"
@@ -492,80 +493,11 @@ export default function HomePage() {
                 <span className="text-gradient-light">your stage</span>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Transparent monthly packages — ads, creative, landing page and tracking handled
-                for you. Not sure which one? Start with the free audit.
+                Clear USD pricing: websites $200–$1,000 one-time, ads management from ad-spend-based pricing or $167/month, SEO $333/month. Not sure which one? Start with the free audit.
               </p>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
-              {content.packages.map((pkg) => (
-                <article
-                  key={pkg.id}
-                  className={
-                    pkg.popular
-                      ? "relative flex min-w-0 flex-col rounded-[1.75rem] border-2 border-blue-600 bg-white p-7 text-slate-900 shadow-[0_32px_56px_-24px_rgba(37,99,235,0.45)] xl:-my-3 xl:py-10"
-                      : "card-premium flex min-w-0 flex-col p-7"
-                  }
-                >
-                  {pkg.badge && (
-                    <span
-                      className={`mb-5 inline-flex w-fit rounded-full px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] ${
-                        pkg.popular
-                          ? "primary-gradient-bg text-white"
-                          : "bg-blue-50 text-blue-700 ring-1 ring-blue-100"
-                      }`}
-                    >
-                      {pkg.badge}
-                    </span>
-                  )}
-                  <h3
-                    className="break-words text-lg font-extrabold leading-snug tracking-tight text-slate-900"
-                  >
-                    {pkg.name}
-                  </h3>
-                  <p
-                    className="mt-3 text-sm leading-relaxed text-slate-600"
-                  >
-                    {pkg.description}
-                  </p>
-                  <p className="mt-6 flex items-baseline gap-1.5">
-                    <span
-                      className="font-mono text-4xl font-extrabold tracking-tight text-slate-900"
-                    >
-                      {pkg.price}
-                    </span>
-                    <span
-                      className="text-sm font-bold text-slate-500"
-                    >
-                      {pkg.period}
-                    </span>
-                  </p>
-                  <ul
-                    className="mt-6 space-y-3 border-t border-slate-100 pt-6 text-[13px] font-semibold leading-relaxed text-slate-600"
-                  >
-                    {pkg.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            pkg.popular ? "text-emerald-600" : "text-blue-600"
-                          }`}
-                        />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-auto pt-8">
-                    <button
-                      onClick={() => openModalWithPackage(`${pkg.name} (${pkg.price}${pkg.period})`)}
-                      className={pkg.popular ? "btn-primary w-full" : "btn-ghost-light w-full"}
-                    >
-                      Start With This Package
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
+            <PricingGroups packages={content.packages} onSelect={openModalWithPackage} />
 
             <p className="mt-12 text-center">
               <Link

@@ -30,8 +30,8 @@ export default function ContactPage() {
     email: "",
     phone: "",
     businessName: "",
-    service: "Complete E-Com Growth: Website to Ads ($449/mo)",
-    budget: "50,000 - 1,50,000 BDT / month",
+    service: "Premium Complete Marketing Management ($167 / month)",
+    budget: "$500 - $1,000 / month",
     message: "",
   });
 
@@ -358,18 +358,13 @@ export default function ContactPage() {
                           onChange={(e) => setFormData({ ...formData, service: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 text-sm text-slate-900 bg-slate-50/50"
                         >
-                          <option value="Landing Page & Ads Starter ($249/mo)">
-                            Landing Page & Ads Starter ($249/mo)
-                          </option>
-                          <option value="Complete E-Com Growth: Website to Ads ($449/mo)">
-                            Complete E-Com Growth: Website to Ads ($449/mo - Recommended)
-                          </option>
-                          <option value="Scale & Dominance: Full-Stack Marketing ($799/mo)">
-                            Scale & Dominance: Full-Stack Marketing ($799/mo)
-                          </option>
-                          <option value="One-Time Website & Tracking Sprint ($199 one-time)">
-                            One-Time Website & Tracking Sprint ($199)
-                          </option>
+                          <option value="Landing Page Starter ($200 one-time)">Landing Page Starter ($200 one-time)</option>
+                          <option value="Professional Business Website ($467 one-time)">Professional Business Website ($467 one-time)</option>
+                          <option value="Advanced E-Commerce Solution ($667 one-time)">Advanced E-Commerce Solution ($667 one-time)</option>
+                          <option value="Enterprise & Custom Web Application ($1,000 one-time)">Enterprise & Custom Web Application ($1,000 one-time)</option>
+                          <option value="Standard Ads Management (based on ad spend)">Standard Ads Management (based on ad spend)</option>
+                          <option value="Premium Complete Marketing Management ($167 / month)">Premium Complete Marketing Management ($167 / month)</option>
+                          <option value="Complete SEO Growth & Optimization ($333 / month)">Complete SEO Growth & Optimization ($333 / month)</option>
                           <option value="Custom Consultation / BM Audit">
                             Custom Consultation / BM Audit
                           </option>
@@ -385,19 +380,10 @@ export default function ContactPage() {
                           onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                           className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:border-blue-600 text-sm text-slate-900 bg-slate-50/50"
                         >
-                          <option value="Under 50,000 BDT / month">Under 50,000 BDT / month</option>
-                          <option value="50,000 - 1,50,000 BDT / month">
-                            50,000 - 1,50,000 BDT / month
-                          </option>
-                          <option value="1,50,000 - 3,00,000 BDT / month">
-                            1,50,000 - 3,00,000 BDT / month
-                          </option>
-                          <option value="3,00,000+ BDT / month (Scaling Brand)">
-                            3,00,000+ BDT / month (Scaling Brand)
-                          </option>
-                          <option value="International ($1,000 - $5,000 USD/mo)">
-                            International ($1,000 - $5,000 USD/mo)
-                          </option>
+                          <option value="Under $500 / month">Under $500 / month</option>
+                          <option value="$500 - $1,000 / month">$500 - $1,000 / month</option>
+                          <option value="$1,000 - $3,000 / month">$1,000 - $3,000 / month</option>
+                          <option value="$3,000+ / month (Scaling Brand)">$3,000+ / month (Scaling Brand)</option>
                         </select>
                       </div>
                     </div>

@@ -4,7 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
-import { SiteContent, defaultSiteContent, PackageItem } from "@/lib/types";
+import { SiteContent, defaultSiteContent } from "@/lib/types";
+import PricingGroups from "@/components/PricingGroups";
 import {
   CheckCircle2,
   ArrowRight,
@@ -43,12 +44,16 @@ export default function PackagesPage() {
 
   const faqs = [
     {
-      q: "Why do your packages include both website development and ad management?",
-      a: "In Bangladesh and global e-commerce, 80% of ad budget is wasted if traffic lands on a slow, generic, or clunky page. When we build the high-speed landing page with a 1-click Cash on Delivery (COD) form and server-side CAPI tracking, the conversion rate often doubles. Combining web development and ads ensures that every dollar spent generates maximum purchases.",
+      q: "How much does a website cost?",
+      a: "Website development is a one-time payment: Landing Page Starter $200, Professional Business Website $467, Advanced E-Commerce Solution $667, and Enterprise & Custom Web Application $1,000. Domain, hosting, VPS/server, database, third-party services and premium plugins are paid separately by the client.",
+    },
+    {
+      q: "How much do you charge for ads management and SEO?",
+      a: "Standard Ads Management is priced based on your actual advertising spend, paid according to the applicable USD exchange rate, with no fixed monthly management fee. Premium Complete Marketing Management is $167/month. Complete SEO Growth & Optimization is $333/month. The advertising budget itself is always separate.",
     },
     {
       q: "Do I need to pay for ad spend separately?",
-      a: "Yes, our package fees cover the complete technical build, video creative production, pixel & CAPI engineering, campaign setup, daily optimization, and scaling. The ad spend budget is paid directly from your credit/dual-currency debit card to Meta and Google.",
+      a: "Yes, the service charge covers campaign setup, management, tracking, optimization and reporting. The ad spend budget is paid directly from your credit/dual-currency debit card to Meta and Google.",
     },
     {
       q: "Can you help if my Facebook Business Manager or Ad Account is restricted?",
@@ -59,8 +64,8 @@ export default function PackagesPage() {
       a: "Typically within 3 to 5 business days. We write the conversion copy, build the mobile-optimized COD checkout funnel, install server-side CAPI tracking, script and edit the video creatives, and launch the ad campaigns upon your final approval.",
     },
     {
-      q: "Can I pay in Bangladeshi Taka (BDT)?",
-      a: "Yes, we accept local payments via bKash, Nagad, and local Bangladeshi bank transfers, as well as USD/international payments via Wise, Payoneer, or direct bank transfer.",
+      q: "In which currency are prices shown?",
+      a: "All package prices on this page are shown in US Dollars (USD). Contact us on WhatsApp and we will confirm the payment method that works best for you.",
     },
   ];
 
@@ -81,11 +86,11 @@ export default function PackagesPage() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15] mb-6">
-            Complete Ads Solutions: <span className="text-blue-600">From Website to Scaled Ads</span>
+            Clear USD Pricing: <span className="text-blue-600">Website, Ads & SEO</span>
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10">
-            Choose the package tailored to your business stage. Every tier combines high-speed mobile COD landing pages, scroll-stopping video creatives, server-side CAPI tracking, and profitable ad management.
+            Websites from $200 to $1,000 one-time. Ads management based on ad spend, or Premium complete management at $167/month. Complete SEO at $333/month. All prices in US Dollars.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -115,86 +120,17 @@ export default function PackagesPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-bold font-mono text-blue-600 uppercase tracking-widest block mb-2">
-              Performance Bundles
+              Pricing / Packages
             </span>
             <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-              Select Your Growth Plan
+              What Each Service Costs
             </h2>
             <p className="text-slate-600 text-sm mt-2">
-              Full-service execution designed to maximize your profit and return on ad spend.
+              One-time website packages, monthly marketing and SEO services — advertising budget, domain and hosting are separate.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 [&>*]:min-w-0">
-            {content.packages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`bg-white p-6 sm:p-7 rounded-3xl border flex min-w-0 flex-col justify-between transition-all ${
-                  pkg.popular
-                    ? "border-2 border-blue-600 shadow-xl relative hover:scale-[1.02]"
-                    : "border-slate-200 shadow-2xs hover:border-slate-300 hover:shadow-md"
-                }`}
-              >
-                {pkg.badge && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 primary-gradient-bg px-4 py-1 rounded-full text-[10px] font-black text-white uppercase tracking-widest shadow-2xs whitespace-nowrap">
-                    {pkg.badge}
-                  </div>
-                )}
-
-                <div>
-                  <div
-                    className={`break-words text-[13px] font-extrabold uppercase leading-relaxed tracking-wide mb-3 ${
-                      pkg.popular ? "text-blue-600 font-extrabold" : "text-slate-500"
-                    }`}
-                  >
-                    {pkg.name}
-                  </div>
-
-                  <div className="mb-4 flex items-baseline gap-1.5">
-                    <span className="text-3xl sm:text-4xl font-black text-slate-900 font-mono tracking-tight">
-                      {pkg.price}
-                    </span>
-                    <span className="text-slate-500 text-xs font-semibold">
-                      {pkg.period}
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-slate-600 mb-6 leading-relaxed min-h-[40px]">
-                    {pkg.description}
-                  </p>
-
-                  <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-3">
-                    Deliverables Included:
-                  </div>
-
-                  <ul className="space-y-3 mb-8 text-xs text-slate-700">
-                    {pkg.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
-                        <span className="leading-snug">{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-4 border-t border-slate-100">
-                  <Link
-                    href={`/contact?package=${encodeURIComponent(
-                      `${pkg.name} (${pkg.price}${pkg.period})`
-                    )}`}
-                    className={`w-full py-3.5 rounded-xl font-bold text-xs transition-all text-center flex items-center justify-center gap-1.5 ${
-                      pkg.popular
-                        ? "primary-gradient-bg text-white glow-button shadow-xs"
-                        : "border border-slate-300 hover:border-blue-600 text-slate-800 hover:text-blue-600 bg-slate-50/50"
-                    }`}
-                  >
-                    <span>Get Started</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
+          <PricingGroups packages={content.packages} />
         </div>
       </section>
 
@@ -319,7 +255,7 @@ export default function PackagesPage() {
               Feature-by-Feature Comparison
             </h2>
             <p className="text-slate-600 text-sm mt-2">
-              See exactly what is included in each complete marketing & development tier.
+              Website development packages compared — all one-time payments in USD.
             </p>
           </div>
 
@@ -331,28 +267,28 @@ export default function PackagesPage() {
                     Deliverable / Capability
                   </th>
                   <th className="py-4 px-4 font-bold text-slate-700 text-center">
-                    Starter ($249/mo)
+                    Landing Page ($200)
                   </th>
                   <th className="py-4 px-4 font-black text-blue-600 text-center bg-blue-50/50">
-                    Complete E-Com ($449/mo)
+                    Business Website ($467)
                   </th>
                   <th className="py-4 px-4 font-bold text-slate-700 text-center">
-                    Scale ($799/mo)
+                    E-Commerce ($667)
                   </th>
                   <th className="py-4 px-4 font-bold text-slate-700 text-center rounded-tr-xl">
-                    One-Time ($199)
+                    Enterprise ($1,000)
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
                 {[
-                  { name: "High-Speed COD Landing Page", s: "1 Page", c: "Custom Store/Funnel", sc: "Full Store + A/B", o: "1 Page" },
-                  { name: "Monthly Video Creatives", s: "2 Videos", c: "4–6 Videos", sc: "8–12 Videos", o: "—" },
-                  { name: "Meta & Google Ads Scaling", s: "Meta Only", c: "Meta + Google", sc: "Meta + Google + YouTube", o: "—" },
-                  { name: "Server-Side Meta CAPI Tracking", s: "Yes", c: "Yes (Full GTM+GA4)", sc: "Yes (Advanced)", o: "Yes" },
-                  { name: "Cash on Delivery (COD) Checkout", s: "Yes", c: "Yes", sc: "Yes", o: "Yes" },
-                  { name: "Automated SMS/WhatsApp Verification", s: "—", c: "Yes", sc: "Yes (Advanced RTO)", o: "—" },
-                  { name: "Weekly Strategy & Scaling Sync", s: "Bi-Weekly", c: "Weekly", sc: "Daily/Priority", o: "1 Call" },
+                  { name: "Website / Landing Page Build", s: "1 Landing Page", c: "Business Website", sc: "Advanced Store", o: "Custom Web App" },
+                  { name: "Cash on Delivery (COD) Checkout", s: "Yes", c: "Yes", sc: "Yes", o: "Custom" },
+                  { name: "Server-Side Meta CAPI Tracking", s: "Yes", c: "Yes (Full GTM+GA4)", sc: "Yes (Advanced)", o: "Yes (Advanced)" },
+                  { name: "Catalog & Dynamic Retargeting", s: "—", c: "—", sc: "Yes", o: "Custom" },
+                  { name: "Cart Recovery / RTO Reduction", s: "—", c: "SMS/WhatsApp", sc: "Yes (Advanced)", o: "Custom" },
+                  { name: "Custom Integrations & Automation", s: "—", c: "—", sc: "Standard", o: "Fully Custom" },
+                  { name: "Domain, Hosting, VPS & Plugins", s: "Paid Separately", c: "Paid Separately", sc: "Paid Separately", o: "Paid Separately" },
                 ].map((row, rIdx) => (
                   <tr key={rIdx} className="hover:bg-slate-50/80 transition-colors">
                     <td className="py-4 px-4 font-semibold text-slate-900">
