@@ -78,4 +78,40 @@ export const clientWork: ClientWork[] = [
     facebook: "https://www.facebook.com/profile.php?id=61592630122304",
     status: "Active Client",
   },
+  {
+    name: "Chakri Hub",
+    category: "Job Portal, Bangladesh",
+    description:
+      "Job portal sharing the latest job circulars and hiring updates for freshers and professionals in Bangladesh.",
+    services: ["Website", "Digital Marketing"],
+    website: "https://chakrihub.com/",
+    status: "Live Project",
+  },
+  {
+    name: "Bangla Career",
+    category: "Job Circular Website, Bangladesh",
+    description:
+      "Job information website publishing government, bank, NGO and private job circulars with practical application guidance for Bangladesh job seekers.",
+    services: ["Website", "Digital Marketing"],
+    website: "https://banglacareer.com/",
+    status: "Live Project",
+  },
+  {
+    name: "Food For Health",
+    category: "Community Health Organization, Milwaukee, USA",
+    description:
+      "Milwaukee community-based organization creating equitable access to healthy lives through medically tailored meals for underserved populations.",
+    services: ["Website", "Digital Marketing"],
+    website: "https://foodforhealth.org/",
+    status: "Live Project",
+  },
+  {
+    name: "Index Sales Center",
+    category: "Health Products E-commerce, Bangladesh",
+    description:
+      "Online store selling health and wellness products in Bangladesh with home delivery and secure payment.",
+    services: ["E-commerce Website", "Digital Marketing"],
+    website: "https://indexsalescenter.com/index.php",
+    status: "Live Project",
+  },
 ];
