@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -16,42 +17,63 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600", "700"],
 });
 
+const SITE_DESCRIPTION =
+  "Digital marketing expert in Dhaka, Bangladesh. Tajul Shahin scales e-commerce brands with Meta & Google Ads, video creatives, COD landing pages and server-side CAPI tracking.";
+
 export const metadata: Metadata = {
-  title: "TAJUL SHAHIN | Digital Marketing Expert & Web Developer",
-  description: "Scaling Businesses With Data-Driven Marketing That Delivers Results. Over $1M+ ad spend managed with proven ROAS.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default:
+      "Tajul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
+    template: "%s | Tajul Shahin",
+  },
+  description: SITE_DESCRIPTION,
   keywords: [
     "Tajul Shahin",
-    "Digital Marketer Bangladesh",
-    "Digital Marketing Expert",
-    "Performance Marketing",
-    "Meta Ads Specialist",
-    "Google Ads Expert",
-    "Conversion Rate Optimization",
-    "Sales Funnel Expert",
-    "Web Developer Dhaka"
+    "digital marketing expert in Bangladesh",
+    "digital marketing expert in Dhaka",
+    "facebook ads expert in Bangladesh",
+    "meta ads expert in Bangladesh",
+    "Google Ads expert in Bangladesh",
+    "performance marketing consultant",
+    "Meta Conversions API expert",
+    "server-side tracking",
+    "COD landing page design Bangladesh",
+    "ecommerce marketing Bangladesh",
+    "sales funnel expert",
   ],
-  authors: [{ name: "Tajul Shahin" }],
+  authors: [{ name: "Tajul Shahin", url: SITE_URL }],
   creator: "Tajul Shahin",
   publisher: "Tajul Shahin",
-  metadataBase: new URL("https://tajulshahin.com"),
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "TAJUL SHAHIN | Digital Marketing Expert & Web Developer",
-    description: "Scaling Businesses With Data-Driven Marketing That Delivers Results. Over $1M+ ad spend managed with proven ROAS.",
+    url: "/",
+    siteName: "Tajul Shahin",
+    title:
+      "Tajul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
+    description: SITE_DESCRIPTION,
     images: [
       {
         url: "/images/tazul_shahin.png",
         width: 800,
         height: 1000,
-        alt: "Tajul Shahin - Digital Marketing Expert",
+        alt: "Tajul Shahin - Digital Marketing Expert in Bangladesh",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TAJUL SHAHIN | Digital Marketing Expert & Web Developer",
-    description: "Scaling Businesses With Data-Driven Marketing That Delivers Results.",
+    title:
+      "Tajul Shahin | Digital Marketing Expert in Bangladesh & Web Developer",
+    description: SITE_DESCRIPTION,
     images: ["/images/tazul_shahin.png"],
   },
   icons: {
@@ -67,25 +89,77 @@ export const metadata: Metadata = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Tajul Shahin",
-  jobTitle: "Digital Marketing Expert & Web Developer",
-  description: "Scaling Businesses With Data-Driven Marketing That Delivers Results.",
-  email: "tajulshahin96@gmail.com",
-  telephone: "+8801629105607",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Dhaka",
-    addressCountry: "BD",
-  },
-  knowsAbout: [
-    "Digital Marketing",
-    "Paid Advertising",
-    "Meta Ads",
-    "Google Ads",
-    "Conversion Rate Optimization",
-    "Sales Funnels",
-    "Web Development"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: "Tajul Shahin",
+      description: SITE_DESCRIPTION,
+      publisher: { "@id": `${SITE_URL}/#person` },
+      inLanguage: "en",
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Tajul Shahin",
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/images/tazul_shahin.png`,
+      jobTitle: "Digital Marketing Expert & Web Developer",
+      description: SITE_DESCRIPTION,
+      email: "tajulshahin96@gmail.com",
+      telephone: "+8801629105607",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dhaka",
+        addressCountry: "BD",
+      },
+      knowsAbout: [
+        "Digital Marketing",
+        "Facebook Ads",
+        "Meta Ads",
+        "Google Ads",
+        "Meta Pixel",
+        "Meta Conversions API (CAPI)",
+        "Server-Side Tracking",
+        "Google Tag Manager",
+        "GA4",
+        "Conversion Rate Optimization",
+        "Sales Funnels",
+        "COD Landing Pages",
+        "Video Ad Creatives",
+        "WhatsApp Order Recovery",
+        "Web Development",
+      ],
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#service`,
+      name: "Tajul Shahin - Digital Marketing & Web Development",
+      url: `${SITE_URL}/`,
+      image: `${SITE_URL}/images/tazul_shahin.png`,
+      description: SITE_DESCRIPTION,
+      email: "tajulshahin96@gmail.com",
+      telephone: "+8801629105607",
+      founder: { "@id": `${SITE_URL}/#person` },
+      provider: { "@id": `${SITE_URL}/#person` },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Dhaka",
+        addressCountry: "BD",
+      },
+      areaServed: [
+        { "@type": "Country", name: "Bangladesh" },
+        "Worldwide",
+      ],
+      knowsAbout: [
+        "Meta Ads",
+        "Google Ads",
+        "Meta Conversions API (CAPI)",
+        "COD Landing Pages",
+        "E-Commerce Growth",
+      ],
+    },
   ],
 };
 

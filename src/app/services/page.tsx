@@ -362,6 +362,57 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      {/* Dedicated SEO Service Pages */}
+      <section className="py-20 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4 text-center">
+            Specialized <span className="text-blue-600">Growth Services</span>
+          </h2>
+          <p className="text-slate-600 text-base leading-relaxed max-w-2xl mx-auto text-center mb-12">
+            Deep-dive pages for the three services Bangladesh and global
+            e-commerce brands hire me for most.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                href: "/facebook-ads-expert-bangladesh",
+                title: "Facebook Ads Expert in Bangladesh",
+                description:
+                  "Meta ads management with video creatives, COD funnels and CAPI tracking for e-commerce and f-commerce brands.",
+              },
+              {
+                href: "/meta-capi-setup",
+                title: "Meta Pixel & CAPI Setup",
+                description:
+                  "Server-side Conversions API with event deduplication and Event Match Quality 8+ so every sale counts once.",
+              },
+              {
+                href: "/landing-page-design-bangladesh",
+                title: "COD Landing Page Design in Bangladesh",
+                description:
+                  "Sub-second mobile landing pages with 1-click Cash on Delivery order forms and bKash/Nagad checkout.",
+              },
+            ].map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="bg-[#F8FAFC] hover:bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-2xs p-6 transition-all group"
+              >
+                <h3 className="text-lg font-black text-slate-900 group-hover:text-blue-700 transition-colors mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                  {item.description}
+                </p>
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-blue-600">
+                  Learn more <ArrowRight className="w-4 h-4" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Bottom CTA Banner */}
       <section className="py-20 bg-slate-900 text-white relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">

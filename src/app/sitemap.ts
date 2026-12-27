@@ -1,39 +1,76 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
+import { defaultSiteContent } from "@/lib/types";
 
-// 1. Function to escape XML special characters (especially & to &amp;)
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
 
-// 2. Function to convert Relative Image URL to Absolute URL and escape XML
-function formatImageUrl(url: string | null | undefined, baseUrl: string): string | undefined {
-  if (!url) return undefined;
-  const trimmed = url.trim();
-  if (!trimmed) return undefined;
-  let fullUrl = trimmed;
-  if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) {
-    const cleanPath = trimmed.startsWith("/") ? trimmed : `/${trimmed}`;
-    fullUrl = `${baseUrl}${cleanPath}`;
-  }
-  return escapeXml(fullUrl);
-}
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://emran.work";
-  const featuredImg = formatImageUrl("/emran-hossen-developer-2026.webp", baseUrl);
-
-  return [
+  const staticPages: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
-      lastModified: new Date(),
+      url: `${SITE_URL}/`,
+      lastModified: now,
       changeFrequency: "weekly",
       priority: 1.0,
-      images: featuredImg ? [featuredImg] : undefined,
+      images: [`${SITE_URL}/images/tazul_shahin.png`],
+    },
+    {
+      url: `${SITE_URL}/services`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/facebook-ads-expert-bangladesh`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/meta-capi-setup`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/landing-page-design-bangladesh`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/packages`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/case-studies`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
     },
   ];
+
+  const caseStudyPages: MetadataRoute.Sitemap =
+    defaultSiteContent.caseStudies.map((caseStudy) => ({
+      url: `${SITE_URL}/case-studies/${caseStudy.id}`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+      images: caseStudy.image
+        ? [
+            caseStudy.image.startsWith("http")
+              ? caseStudy.image
+              : `${SITE_URL}${caseStudy.image}`,
+          ]
+        : undefined,
+    }));
+
+  return [...staticPages, ...caseStudyPages];
 }

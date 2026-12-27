@@ -48,24 +48,40 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!project) {
     return {
-      title: 'Project Not Found | Emran Hossen',
+      title: 'Project Not Found',
+      robots: { index: false, follow: false },
     };
   }
 
+  const title = `${project.name} - ${project.type} Project`;
   return {
-    title: `${project.name} — ${project.type} | Emran Hossen`,
+    title,
     description: project.description,
+    robots: { index: false, follow: true },
+    alternates: {
+      canonical: `/projects/${project.slug}`,
+    },
     openGraph: {
-      title: `${project.name} — Web Development Case Study by Emran Hossen`,
+      type: 'article',
+      locale: 'en_US',
+      url: `/projects/${project.slug}`,
+      siteName: 'Tajul Shahin',
+      title: `${title} | Tajul Shahin`,
       description: project.description,
       images: [
         {
           url: project.image,
           width: 1200,
           height: 630,
-          alt: `${project.name} by Emran Hossen`,
+          alt: `${project.name} project by Tajul Shahin`,
         },
       ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${title} | Tajul Shahin`,
+      description: project.description,
+      images: [project.image],
     },
   };
 }
@@ -85,7 +101,7 @@ export default async function ProjectDetailsPage({ params }: PageProps) {
 
   const formattedLiveUrl = formatExternalUrl(project.liveLink);
   const formattedGithubUrl = formatExternalUrl(project.githubLink);
-  const displayHost = project.liveLink ? project.liveLink.replace(/^https?:\/\/(www\.)?/, '') : 'emran.work';
+  const displayHost = project.liveLink ? project.liveLink.replace(/^https?:\/\/(www\.)?/, '') : 'www.tazulshahin.com';
 
   return (
     <div className="min-h-screen bg-[#060c1a] text-slate-100 flex flex-col selection:bg-indigo-500/30 selection:text-white relative overflow-hidden font-sans">
