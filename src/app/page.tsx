@@ -231,7 +231,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f6f7fb] font-sans text-slate-900">
+    <div className="min-h-screen bg-white font-sans text-slate-900">
       {toastMsg && (
         <div className="fixed right-5 top-24 z-[60] flex max-w-[calc(100vw-2.5rem)] items-center gap-3 rounded-2xl border border-white/15 bg-[#0b1226] px-5 py-3.5 text-white shadow-2xl">
           <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-400" />
@@ -243,7 +243,7 @@ export default function HomePage() {
 
       <main>
         {/* ================= HERO ================= */}
-        <section className="hero-dark relative overflow-hidden pb-16 pt-32 text-white sm:pt-40 lg:pb-24">
+        <section className="hero-dark relative overflow-hidden pb-16 pt-32 text-slate-900 sm:pt-40 lg:pb-24">
           <div aria-hidden className="bg-grid-dark absolute inset-0" />
           <div className="container-x relative">
             <div className="grid items-center gap-14 lg:grid-cols-12">
@@ -255,7 +255,7 @@ export default function HomePage() {
                 <h1 className="animate-fade-up animate-fade-up-1 mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.6rem]">
                   {content.profile.headline}
                 </h1>
-                <p className="animate-fade-up animate-fade-up-2 mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0">
+                <p className="animate-fade-up animate-fade-up-2 mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg lg:mx-0">
                   {content.profile.subhead}
                 </p>
                 <div className="animate-fade-up animate-fade-up-3 mt-9 flex flex-wrap justify-center gap-3.5 lg:justify-start">
@@ -276,18 +276,18 @@ export default function HomePage() {
                     rel="noopener noreferrer"
                     className="btn-ghost-dark"
                   >
-                    <MessageSquare className="h-4 w-4 text-emerald-400" />
+                    <MessageSquare className="h-4 w-4 text-emerald-600" />
                     Chat on WhatsApp
                   </a>
                 </div>
 
-                <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/10 pt-9 text-left sm:grid-cols-4">
+                <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-slate-200 pt-9 text-left sm:grid-cols-4">
                   {stats.map((stat) => (
                     <div key={stat.label}>
-                      <dt className="order-2 mt-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                      <dt className="order-2 mt-1.5 block text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
                         {stat.label}
                       </dt>
-                      <dd className="font-mono text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                      <dd className="font-mono text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
                         {stat.value}
                       </dd>
                     </div>
@@ -335,25 +335,25 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="animate-float-badge absolute -left-3 top-8 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#0d1730]/92 p-3.5 shadow-2xl backdrop-blur-md sm:-left-8">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-400/15 text-emerald-400">
+                  <div className="animate-float-badge absolute -left-3 top-8 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white/95 p-3.5 shadow-2xl backdrop-blur-md sm:-left-8">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600">
                       <TrendingUp className="h-6 w-6" />
                     </span>
                     <span>
-                      <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">
+                      <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">
                         Average Client Return
                       </span>
-                      <span className="block font-mono text-base font-extrabold text-white">
+                      <span className="block font-mono text-base font-extrabold text-slate-900">
                         {content.profile.averageRoas} Blended ROAS
                       </span>
                     </span>
                   </div>
 
-                  <div className="absolute -right-2 bottom-24 hidden items-center gap-2.5 rounded-2xl border border-white/15 bg-[#0d1730]/92 px-4 py-3 shadow-2xl backdrop-blur-md sm:flex lg:-right-6">
-                    <Radar className="h-5 w-5 text-blue-400" />
-                    <span className="text-xs font-extrabold leading-tight text-white">
+                  <div className="absolute -right-2 bottom-24 hidden items-center gap-2.5 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-2xl backdrop-blur-md sm:flex lg:-right-6">
+                    <Radar className="h-5 w-5 text-blue-600" />
+                    <span className="text-xs font-extrabold leading-tight text-slate-900">
                       Pixel + CAPI
-                      <span className="block font-semibold text-slate-400">Server-side tracking</span>
+                      <span className="block font-semibold text-slate-500">Server-side tracking</span>
                     </span>
                   </div>
                 </div>
@@ -427,7 +427,7 @@ export default function HomePage() {
         </section>
 
         {/* ================= PROCESS ================= */}
-        <section className="hero-dark relative overflow-hidden py-20 text-white sm:py-28">
+        <section className="hero-dark relative overflow-hidden py-20 text-slate-900 sm:py-28">
           <div aria-hidden className="bg-grid-dark absolute inset-0" />
           <div className="container-x relative">
             <div className="mb-14 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
@@ -435,10 +435,10 @@ export default function HomePage() {
                 <span className="eyebrow eyebrow-dark">How I Work</span>
                 <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.12]">
                   No guesswork. A system built to{" "}
-                  <span className="text-gradient">turn clicks into orders</span>
+                  <span className="text-gradient-light">turn clicks into orders</span>
                 </h2>
               </div>
-              <p className="max-w-md text-base leading-relaxed text-slate-300">
+              <p className="max-w-md text-base leading-relaxed text-slate-600">
                 Most ad accounts fail on tracking, creative or the landing page — rarely on
                 budget. I fix the system first, then scale what works.
               </p>
@@ -448,25 +448,25 @@ export default function HomePage() {
               {process.map((item) => (
                 <li
                   key={item.step}
-                  className="rounded-3xl border border-white/10 bg-white/[0.045] p-7 backdrop-blur-sm transition-colors hover:border-blue-400/40 hover:bg-white/[0.07]"
+                  className="rounded-3xl border border-slate-200 bg-white p-7 shadow-[0_12px_32px_-16px_rgba(11,18,38,0.16)] transition-colors hover:border-blue-300"
                 >
-                  <span className="font-mono text-sm font-extrabold tracking-[0.2em] text-blue-400">
+                  <span className="font-mono text-sm font-extrabold tracking-[0.2em] text-blue-600">
                     {item.step}
                   </span>
                   <h3 className="mt-4 text-lg font-extrabold tracking-tight">{item.title}</h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-300">{item.body}</p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{item.body}</p>
                 </li>
               ))}
             </ol>
 
-            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-3xl border border-white/10 bg-white/[0.045] px-7 py-6">
+            <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4 rounded-3xl border border-slate-200 bg-white px-7 py-6 shadow-[0_12px_32px_-16px_rgba(11,18,38,0.14)]">
               <span className="flex items-center gap-2.5 text-sm font-extrabold">
-                <BarChart3 className="h-5 w-5 text-emerald-400" />
+                <BarChart3 className="h-5 w-5 text-emerald-600" />
                 Tracked end to end
               </span>
               {["Meta Pixel", "Conversions API", "GTM", "GA4", "Catalog Sync", "Domain Verification"].map(
                 (tool) => (
-                  <span key={tool} className="font-mono text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <span key={tool} className="font-mono text-xs font-bold uppercase tracking-wider text-slate-500">
                     {tool}
                   </span>
                 )
@@ -493,21 +493,21 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4 [&>*]:min-w-0">
               {content.packages.map((pkg) => (
                 <article
                   key={pkg.id}
                   className={
                     pkg.popular
-                      ? "hero-dark relative flex flex-col rounded-[1.75rem] p-7 text-white shadow-[0_32px_56px_-20px_rgba(37,99,235,0.55)] ring-1 ring-blue-400/40 xl:-my-3 xl:py-10"
-                      : "card-premium flex flex-col p-7"
+                      ? "relative flex min-w-0 flex-col rounded-[1.75rem] border-2 border-blue-600 bg-white p-7 text-slate-900 shadow-[0_32px_56px_-24px_rgba(37,99,235,0.45)] xl:-my-3 xl:py-10"
+                      : "card-premium flex min-w-0 flex-col p-7"
                   }
                 >
                   {pkg.badge && (
                     <span
                       className={`mb-5 inline-flex w-fit rounded-full px-3 py-1 font-mono text-[10px] font-extrabold uppercase tracking-[0.14em] ${
                         pkg.popular
-                          ? "bg-blue-500/20 text-blue-200 ring-1 ring-blue-300/40"
+                          ? "primary-gradient-bg text-white"
                           : "bg-blue-50 text-blue-700 ring-1 ring-blue-100"
                       }`}
                     >
@@ -515,47 +515,35 @@ export default function HomePage() {
                     </span>
                   )}
                   <h3
-                    className={`text-lg font-extrabold leading-snug tracking-tight ${
-                      pkg.popular ? "text-white" : "text-slate-900"
-                    }`}
+                    className="break-words text-lg font-extrabold leading-snug tracking-tight text-slate-900"
                   >
                     {pkg.name}
                   </h3>
                   <p
-                    className={`mt-3 text-sm leading-relaxed ${
-                      pkg.popular ? "text-slate-300" : "text-slate-600"
-                    }`}
+                    className="mt-3 text-sm leading-relaxed text-slate-600"
                   >
                     {pkg.description}
                   </p>
                   <p className="mt-6 flex items-baseline gap-1.5">
                     <span
-                      className={`font-mono text-4xl font-extrabold tracking-tight ${
-                        pkg.popular ? "text-white" : "text-slate-900"
-                      }`}
+                      className="font-mono text-4xl font-extrabold tracking-tight text-slate-900"
                     >
                       {pkg.price}
                     </span>
                     <span
-                      className={`text-sm font-bold ${
-                        pkg.popular ? "text-slate-400" : "text-slate-500"
-                      }`}
+                      className="text-sm font-bold text-slate-500"
                     >
                       {pkg.period}
                     </span>
                   </p>
                   <ul
-                    className={`mt-6 space-y-3 border-t pt-6 text-[13px] font-semibold leading-relaxed ${
-                      pkg.popular
-                        ? "border-white/12 text-slate-200"
-                        : "border-slate-100 text-slate-600"
-                    }`}
+                    className="mt-6 space-y-3 border-t border-slate-100 pt-6 text-[13px] font-semibold leading-relaxed text-slate-600"
                   >
                     {pkg.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2.5">
                         <CheckCircle2
                           className={`mt-0.5 h-4 w-4 shrink-0 ${
-                            pkg.popular ? "text-emerald-400" : "text-blue-600"
+                            pkg.popular ? "text-emerald-600" : "text-blue-600"
                           }`}
                         />
                         {feature}
@@ -588,7 +576,7 @@ export default function HomePage() {
         </section>
 
         {/* ================= CASE STUDIES ================= */}
-        <section className="bg-[#f6f7fb] py-20 sm:py-28" id="case-studies">
+        <section className="bg-white py-20 sm:py-28" id="case-studies">
           <div className="container-x">
             <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
               <div className="max-w-2xl">
@@ -679,7 +667,7 @@ export default function HomePage() {
                 </a>
               </div>
               <div className="lg:col-span-7">
-                <div className="divide-y divide-slate-200 rounded-[1.75rem] border border-slate-200 bg-[#fbfcfe] px-6 sm:px-8">
+                <div className="divide-y divide-slate-200 rounded-[1.75rem] border border-slate-200 bg-white px-6 sm:px-8">
                   {faqs.map((faq, i) => {
                     const open = openFaq === i;
                     return (
@@ -717,7 +705,7 @@ export default function HomePage() {
         </section>
 
         {/* ================= FINAL CTA ================= */}
-        <section className="hero-dark relative overflow-hidden py-20 text-white sm:py-28" id="contact">
+        <section className="hero-dark relative overflow-hidden py-20 text-slate-900 sm:py-28" id="contact">
           <div aria-hidden className="bg-grid-dark absolute inset-0" />
           <div className="container-x relative">
             <div className="mx-auto max-w-3xl text-center">
@@ -727,9 +715,9 @@ export default function HomePage() {
               </span>
               <h2 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-5xl sm:leading-[1.12]">
                 Let&apos;s find out why your ads{" "}
-                <span className="text-gradient">aren&apos;t selling</span> — and fix it
+                <span className="text-gradient-light">aren&apos;t selling</span> — and fix it
               </h2>
-              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
                 Send me your page or store link. I will review your ads, tracking and landing
                 page, and tell you exactly what to fix first.
               </p>
@@ -747,16 +735,16 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="btn-ghost-dark"
                 >
-                  <MessageSquare className="h-4 w-4 text-emerald-400" />
+                  <MessageSquare className="h-4 w-4 text-emerald-600" />
                   Chat on WhatsApp
                 </a>
               </div>
-              <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-slate-400">
+              <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-semibold text-slate-600">
                 <a
                   href={`mailto:${content.profile.email}`}
-                  className="inline-flex items-center gap-2 transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-blue-700"
                 >
-                  <Mail className="h-4 w-4 text-blue-400" />
+                  <Mail className="h-4 w-4 text-blue-600" />
                   {content.profile.email}
                 </a>
                 <span className="inline-flex items-center gap-2">
@@ -932,7 +920,7 @@ export default function HomePage() {
               <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
                 {selectedProject.title}
               </h3>
-              <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-[#f6f7fb] p-5">
+              <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-slate-50 p-5">
                 {[selectedProject.metric1, selectedProject.metric2].map((metric) => (
                   <div key={metric.label}>
                     <dd className="font-mono text-3xl font-extrabold tracking-tight text-slate-900">

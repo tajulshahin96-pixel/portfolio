@@ -65,7 +65,7 @@ export default function PackagesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
       {/* Header */}
       <SiteHeader />
 
@@ -125,11 +125,11 @@ export default function PackagesPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 [&>*]:min-w-0">
             {content.packages.map((pkg) => (
               <div
                 key={pkg.id}
-                className={`bg-white p-8 rounded-3xl border flex flex-col justify-between transition-all ${
+                className={`bg-white p-6 sm:p-7 rounded-3xl border flex min-w-0 flex-col justify-between transition-all ${
                   pkg.popular
                     ? "border-2 border-blue-600 shadow-xl relative hover:scale-[1.02]"
                     : "border-slate-200 shadow-2xs hover:border-slate-300 hover:shadow-md"
@@ -143,7 +143,7 @@ export default function PackagesPage() {
 
                 <div>
                   <div
-                    className={`text-xs font-bold uppercase tracking-wider mb-3 ${
+                    className={`break-words text-[13px] font-extrabold uppercase leading-relaxed tracking-wide mb-3 ${
                       pkg.popular ? "text-blue-600 font-extrabold" : "text-slate-500"
                     }`}
                   >
@@ -199,7 +199,7 @@ export default function PackagesPage() {
       </section>
 
       {/* Interactive ROI Calculator Section */}
-      <section className="py-24 bg-[#F8FAFC]">
+      <section className="py-24 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-xl p-8 sm:p-12">
             <div className="text-center max-w-xl mx-auto mb-10">
@@ -323,8 +323,8 @@ export default function PackagesPage() {
             </p>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+          <div className="overflow-x-auto rounded-2xl border border-slate-100">
+            <table className="w-full min-w-[640px] text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="border-b border-slate-200">
                   <th className="py-4 px-4 font-bold text-slate-900 bg-slate-50 rounded-tl-xl">
@@ -379,7 +379,7 @@ export default function PackagesPage() {
       </section>
 
       {/* FAQ Accordion Section */}
-      <section className="py-20 bg-[#F8FAFC]">
+      <section className="py-20 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-black text-slate-900 tracking-tight">

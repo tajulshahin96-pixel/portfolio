@@ -46,7 +46,7 @@ export default function CaseStudiesPage() {
       : content.caseStudies.filter((c) => c.category === activeFilter);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
       {/* Shared Site Header */}
       <SiteHeader />
 
@@ -125,7 +125,7 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* Case Studies Grid */}
-      <section className="pb-28 bg-[#F8FAFC]">
+      <section className="pb-28 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredStudies.map((cs) => (
@@ -281,7 +281,7 @@ export default function CaseStudiesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-slate-900 text-white text-center relative overflow-hidden">
+      <section className="hero-dark py-20 text-slate-900 text-center relative overflow-hidden border-t border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <span className="px-3.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-emerald-400 font-mono text-xs font-bold uppercase tracking-wider mb-6 inline-block">
             Take Your Business To The Next Level
@@ -289,7 +289,7 @@ export default function CaseStudiesPage() {
           <h2 className="text-3xl sm:text-5xl font-black tracking-tight mb-6">
             Ready To Become Our Next Success Story?
           </h2>
-          <p className="text-slate-400 text-base sm:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-slate-600 text-base sm:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
             Get a complimentary 30-minute growth audit of your current ad account, landing page speed, and tracking setup.
           </p>
 

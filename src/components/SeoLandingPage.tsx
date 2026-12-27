@@ -106,7 +106,7 @@ export default function SeoLandingPage({
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -303,11 +303,11 @@ export default function SeoLandingPage({
               ))}
             </div>
 
-            <div className="mt-12 bg-slate-900 rounded-3xl p-8 sm:p-12 text-center">
-              <h2 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-4">
+            <div className="mt-12 hero-dark border border-slate-200 rounded-3xl p-8 sm:p-12 text-center">
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mb-4">
                 Ready to Scale Profitably?
               </h2>
-              <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">
                 Start with a free audit of your ad account, landing page and
                 tracking setup. You will get a clear action plan before spending
                 another taka or dollar on ads.
@@ -322,13 +322,13 @@ export default function SeoLandingPage({
                 </Link>
                 <Link
                   href="/packages"
-                  className="bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-6 py-3.5 rounded-xl border border-white/20 transition-colors"
+                  className="bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm px-6 py-3.5 rounded-xl border border-slate-300 shadow-sm transition-colors"
                 >
                   See Growth Packages &amp; Pricing
                 </Link>
                 <Link
                   href="/case-studies"
-                  className="bg-white/10 hover:bg-white/20 text-white font-bold text-sm px-6 py-3.5 rounded-xl border border-white/20 transition-colors"
+                  className="bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm px-6 py-3.5 rounded-xl border border-slate-300 shadow-sm transition-colors"
                 >
                   View Client Results
                 </Link>

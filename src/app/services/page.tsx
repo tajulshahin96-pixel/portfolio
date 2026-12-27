@@ -167,7 +167,7 @@ export default function ServicesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
       {/* Header */}
       <SiteHeader />
 
@@ -299,7 +299,7 @@ export default function ServicesPage() {
       </section>
 
       {/* The 5-Step End-to-End Workflow */}
-      <section className="py-24 bg-[#F8FAFC]">
+      <section className="py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-mono font-bold uppercase tracking-wider mb-3 inline-block">
@@ -396,7 +396,7 @@ export default function ServicesPage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="bg-[#F8FAFC] hover:bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-2xs p-6 transition-all group"
+                className="bg-white hover:bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-2xs p-6 transition-all group"
               >
                 <h3 className="text-lg font-black text-slate-900 group-hover:text-blue-700 transition-colors mb-2">
                   {item.title}
@@ -414,7 +414,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Bottom CTA Banner */}
-      <section className="py-20 bg-slate-900 text-white relative overflow-hidden">
+      <section className="hero-dark py-20 text-slate-900 relative overflow-hidden border-t border-slate-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <span className="text-xs font-mono font-bold text-blue-400 uppercase tracking-widest block mb-3">
             Ready To Scale?
@@ -422,7 +422,7 @@ export default function ServicesPage() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight mb-6">
             Let&apos;s Build Your High-Converting Sales Funnel Today
           </h2>
-          <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-9">
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-xl mx-auto mb-9">
             Stop losing money on slow pages and unoptimized ads. Let&apos;s discuss the right package for your business.
           </p>
 
@@ -439,7 +439,7 @@ export default function ServicesPage() {
 
             <Link
               href="/packages"
-              className="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 transition-colors"
+              className="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border border-slate-300 shadow-sm transition-colors"
             >
               <span>Explore Pricing & Packages</span>
             </Link>
