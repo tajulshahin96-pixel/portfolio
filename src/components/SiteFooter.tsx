@@ -2,17 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  ArrowRight,
-  ShieldCheck,
-  TrendingUp,
-  Target,
-  FileCode,
-  SlidersHorizontal,
-} from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 
 interface SiteFooterProps {
   phone?: string;
@@ -58,32 +48,27 @@ export default function SiteFooter({
             <ul className="space-y-2.5 text-xs font-medium text-slate-400">
               <li>
                 <Link href="/" className="hover:text-blue-400 transition-colors">
-                  Home Overview
+                  Digital Marketing Expert in Bangladesh
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-blue-400 transition-colors">
-                  Full Services
+                  Digital Marketing Services
                 </Link>
               </li>
               <li>
                 <Link href="/packages" className="hover:text-blue-400 transition-colors">
-                  Pricing & Packages
+                  Growth Packages & Pricing
                 </Link>
               </li>
               <li>
                 <Link href="/case-studies" className="hover:text-blue-400 transition-colors">
-                  Verified Case Studies
+                  Client Case Studies & Results
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="hover:text-blue-400 transition-colors">
-                  Book Free Audit Call
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin" className="hover:text-slate-200 transition-colors font-mono">
-                  Admin Panel (PIN: 1234)
+                  Contact & Free Ad Account Audit
                 </Link>
               </li>
             </ul>
@@ -95,12 +80,36 @@ export default function SiteFooter({
               What I Deliver
             </h4>
             <ul className="space-y-2.5 text-xs font-medium text-slate-400">
-              <li>High-Speed COD Landing Pages</li>
-              <li>Meta & Google Ads Scaling</li>
-              <li>UGC & Motion Video Creatives</li>
-              <li>Server-Side Meta CAPI Tracking</li>
-              <li>BM & Ad Account Policy Audit</li>
-              <li>WhatsApp & SMS Order Recovery</li>
+              <li>
+                <Link href="/facebook-ads-expert-bangladesh" className="hover:text-blue-400 transition-colors">
+                  Facebook & Meta Ads Expert in Bangladesh
+                </Link>
+              </li>
+              <li>
+                <Link href="/meta-capi-setup" className="hover:text-blue-400 transition-colors">
+                  Meta Pixel & Conversions API (CAPI) Setup
+                </Link>
+              </li>
+              <li>
+                <Link href="/landing-page-design-bangladesh" className="hover:text-blue-400 transition-colors">
+                  COD Landing Page Design in Bangladesh
+                </Link>
+              </li>
+              <li>
+                <Link href="/services" className="hover:text-blue-400 transition-colors">
+                  Google Ads, Video Creatives & Order Recovery
+                </Link>
+              </li>
+              <li>
+                <Link href="/packages" className="hover:text-blue-400 transition-colors">
+                  Growth Packages & Pricing
+                </Link>
+              </li>
+              <li>
+                <Link href="/case-studies" className="hover:text-blue-400 transition-colors">
+                  Client Results & Case Studies
+                </Link>
+              </li>
             </ul>
           </div>
 

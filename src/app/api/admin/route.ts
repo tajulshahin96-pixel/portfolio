@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getAllMessages, markMessageRead, deleteMessage, defaultCaseStudies } from '@/lib/storage';
+import { isAdminRequest, unauthorizedResponse } from '@/lib/adminAuth';
+
+export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
+  if (!isAdminRequest(req)) return unauthorizedResponse();
   try {
     const messages = await getAllMessages();
     const unreadCount = messages.filter((m) => !m.read).length;
@@ -32,13 +36,14 @@ export async function GET(req: NextRequest) {
       caseStudies: defaultCaseStudies,
       dbStatus,
     });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Admin API GET error:', error);
     return NextResponse.json({ success: false, message: 'Failed to load admin data' }, { status: 500 });
   }
 }
 
 export async function PATCH(req: NextRequest) {
+  if (!isAdminRequest(req)) return unauthorizedResponse();
   try {
     const body = await req.json();
     const { id, read } = body;
@@ -49,13 +54,14 @@ export async function PATCH(req: NextRequest) {
 
     await markMessageRead(id, read ?? true);
     return NextResponse.json({ success: true, message: 'Message updated' });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Admin API PATCH error:', error);
     return NextResponse.json({ success: false, message: 'Failed to update message' }, { status: 500 });
   }
 }
 
 export async function DELETE(req: NextRequest) {
+  if (!isAdminRequest(req)) return unauthorizedResponse();
   try {
     const { searchParams } = new URL(req.url);
     const id = searchParams.get('id');
@@ -66,7 +72,7 @@ export async function DELETE(req: NextRequest) {
 
     await deleteMessage(id);
     return NextResponse.json({ success: true, message: 'Message deleted' });
-  } catch (error: any) {
+  } catch (error) {
     console.error('Admin API DELETE error:', error);
     return NextResponse.json({ success: false, message: 'Failed to delete message' }, { status: 500 });
   }

@@ -52,6 +52,8 @@ interface Lead {
 
 export default function AdminPage() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authChecking, setAuthChecking] = useState(true);
+  const [loggingIn, setLoggingIn] = useState(false);
   const [pinInput, setPinInput] = useState('');
   const [authError, setAuthError] = useState('');
   const [activeTab, setActiveTab] = useState<'overview' | 'inbox' | 'case-studies' | 'packages' | 'profile' | 'database'>('overview');
@@ -72,14 +74,28 @@ export default function AdminPage() {
   // Live editable site content state
   const [siteContent, setSiteContent] = useState<SiteContent>(defaultSiteContent);
 
-  // Check auth from session storage on mount
+  // Restore the session from the httpOnly cookie via the server.
   useEffect(() => {
-    const savedToken = sessionStorage.getItem('ts_admin_token');
-    if (savedToken) {
-      setIsAuthenticated(true);
-      fetchAdminData();
-      fetchSiteContent();
-    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/auth');
+        const data = await res.json().catch(() => null);
+        if (!cancelled && res.ok && data?.authenticated) {
+          setIsAuthenticated(true);
+          fetchAdminData();
+          fetchSiteContent();
+        }
+      } catch {
+        // Stay on the login screen if the session check fails.
+      } finally {
+        if (!cancelled) setAuthChecking(false);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const showToast = (msg: string) => {
@@ -87,29 +103,52 @@ export default function AdminPage() {
     setTimeout(() => setToastMessage(''), 4000);
   };
 
-  const handleLogin = (e?: React.FormEvent) => {
+  const handleLogin = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (pinInput === '1234' || pinInput === 'admin12345') {
-      sessionStorage.setItem('ts_admin_token', 'logged_in');
-      setIsAuthenticated(true);
-      setAuthError('');
-      fetchAdminData();
-      fetchSiteContent();
-    } else {
-      setAuthError('Incorrect PIN. (Default PIN: 1234)');
+    if (!pinInput || loggingIn) return;
+    setLoggingIn(true);
+    setAuthError('');
+    try {
+      const res = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: pinInput }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.success) {
+        setIsAuthenticated(true);
+        setPinInput('');
+        fetchAdminData();
+        fetchSiteContent();
+      } else {
+        setAuthError(data?.message || 'Invalid credentials.');
+      }
+    } catch {
+      setAuthError('Could not reach the server. Please try again.');
+    } finally {
+      setLoggingIn(false);
     }
   };
 
-  const handleLogout = () => {
-    sessionStorage.removeItem('ts_admin_token');
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth', { method: 'DELETE' });
+    } catch {
+      // Clear local state regardless of the network result.
+    }
     setIsAuthenticated(false);
     setPinInput('');
+    setLeads([]);
   };
 
   const fetchAdminData = async () => {
     setLoading(true);
     try {
       const res = await fetch('/api/admin');
+      if (res.status === 401) {
+        setIsAuthenticated(false);
+        return;
+      }
       const data = await res.json();
       if (data.success) {
         if (data.messages) setLeads(data.messages);
@@ -357,6 +396,17 @@ export default function AdminPage() {
     { id: 'database', label: 'Backend & DB Status', icon: Database },
   ];
 
+  if (authChecking) {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-300 flex items-center justify-center p-4 font-sans">
+        <div className="flex items-center gap-3 text-sm font-semibold">
+          <RefreshCw className="w-5 h-5 animate-spin text-emerald-400" />
+          <span>Checking session…</span>
+        </div>
+      </div>
+    );
+  }
+
   // 1. Sleek Dark Mode Login Screen (Like original admin panel)
   if (!isAuthenticated) {
     return (
@@ -376,15 +426,16 @@ export default function AdminPage() {
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
               <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 text-center">
-                Enter Security PIN
+                Enter Security PIN or Password
               </label>
               <input
                 type="password"
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
-                placeholder="••••"
+                placeholder="••••••••"
                 className="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border border-slate-800 text-white font-mono text-center text-2xl tracking-[0.5em] focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 transition-all placeholder:text-slate-700"
                 autoFocus
+                autoComplete="current-password"
               />
               {authError && (
                 <p className="text-xs text-rose-400 mt-2.5 font-medium text-center flex items-center justify-center gap-1.5">
@@ -396,27 +447,13 @@ export default function AdminPage() {
 
             <button
               type="submit"
-              className="w-full py-4 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold rounded-2xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer text-sm"
+              disabled={loggingIn || !pinInput}
+              className="w-full py-4 px-4 bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 disabled:cursor-not-allowed text-slate-950 font-extrabold rounded-2xl shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer text-sm"
             >
-              <span>Unlock Admin Panel</span>
+              <span>{loggingIn ? 'Verifying…' : 'Unlock Admin Panel'}</span>
               <ArrowRight className="w-4 h-4 font-bold" />
             </button>
 
-            <div className="pt-2 text-center">
-              <button
-                type="button"
-                onClick={() => {
-                  setPinInput('1234');
-                  sessionStorage.setItem('ts_admin_token', 'logged_in');
-                  setIsAuthenticated(true);
-                  fetchAdminData();
-                  fetchSiteContent();
-                }}
-                className="text-xs text-slate-500 hover:text-emerald-400 transition-colors font-medium underline cursor-pointer"
-              >
-                Quick Demo Unlock (PIN: 1234)
-              </button>
-            </div>
           </form>
 
           <div className="mt-8 pt-6 border-t border-slate-800/80 text-center">
