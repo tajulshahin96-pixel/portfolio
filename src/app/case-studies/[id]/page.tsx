@@ -60,7 +60,7 @@ export default function CaseStudyDetailPage({
   // If loading finished and no case study found
   if (!loading && !caseStudy) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-6 text-center font-sans">
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center p-6 text-center font-sans">
         <h1 className="text-3xl font-black text-slate-900 mb-4">Case Study Not Found</h1>
         <p className="text-slate-600 mb-8 max-w-md">
           The requested project or case study could not be found or has been moved.
@@ -91,7 +91,7 @@ export default function CaseStudyDetailPage({
       : content.caseStudies[0];
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
+    <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-600 selection:text-white">
       {/* Site Header */}
       <SiteHeader phone={content.profile.phone} />
 

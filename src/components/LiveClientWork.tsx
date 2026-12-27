@@ -57,7 +57,7 @@ export function ClientCard({ client }: { client: ClientWork }) {
             href={client.website}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#0b1226] px-4 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-blue-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-blue-700 px-4 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-blue-700"
           >
             <Globe className="h-3.5 w-3.5" />
             Visit Live Website
@@ -83,7 +83,7 @@ export function ClientCard({ client }: { client: ClientWork }) {
 export default function LiveClientWork({ limit }: { limit?: number }) {
   const clients = limit ? clientWork.slice(0, limit) : clientWork;
   return (
-    <section className="bg-[#f6f7fb] py-20 sm:py-28" id="live-client-work">
+    <section className="bg-white py-20 sm:py-28" id="live-client-work">
       <div className="container-x">
         <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
