@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import LiveClientWork from "@/components/LiveClientWork";
 import { SiteContent, CaseStudyItem, defaultSiteContent } from "@/lib/types";
 import {
   TrendingUp,
@@ -643,6 +644,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <LiveClientWork limit={6} />
 
       {/* ======================================================== */}
       {/* 5. VERIFIED CLIENT RESULTS (Local Images)                */}
