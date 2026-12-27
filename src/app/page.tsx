@@ -6,6 +6,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import LiveClientWork from "@/components/LiveClientWork";
+import ResultsProof from "@/components/ResultsProof";
 import { SiteContent, CaseStudyItem, defaultSiteContent, resolveCaseImage } from "@/lib/types";
 import {
   ArrowRight,
@@ -477,6 +478,9 @@ export default function HomePage() {
 
         {/* ================= LIVE CLIENT WORK ================= */}
         <LiveClientWork limit={6} />
+
+        {/* ================= RESULTS / PROOF ================= */}
+        <ResultsProof />
 
         {/* ================= PACKAGES ================= */}
         <section className="bg-white py-20 sm:py-28" id="packages">

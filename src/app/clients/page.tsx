@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import LiveClientWork from "@/components/LiveClientWork";
+import ResultsProof from "@/components/ResultsProof";
 import { pageMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { clientWork } from "@/lib/clients";
@@ -70,6 +71,8 @@ export default function ClientsPage() {
         </section>
 
         <LiveClientWork />
+
+        <ResultsProof />
 
         <section className="hero-dark relative overflow-hidden py-20 text-slate-900 sm:py-24">
           <div aria-hidden className="bg-grid-dark absolute inset-0" />
