@@ -16,7 +16,9 @@ const navLinks = [
   { label: "Growth Packages & Pricing", href: "/packages" },
   { label: "Live Client Work", href: "/clients" },
   { label: "Client Case Studies & Results", href: "/case-studies" },
-  { label: "Contact & Free Ad Account Audit", href: "/contact" },
+  { label: "About Tazul Shahin", href: "/about" },
+  { label: "Free Ad Account & Funnel Audit", href: "/free-audit" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const serviceLinks = [

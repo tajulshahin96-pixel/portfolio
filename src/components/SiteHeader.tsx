@@ -27,6 +27,7 @@ export default function SiteHeader({ phone = "+8801629105607" }: SiteHeaderProps
     { label: "Packages", href: "/packages" },
     { label: "Clients", href: "/clients" },
     { label: "Case Studies", href: "/case-studies" },
+    { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ];
 
