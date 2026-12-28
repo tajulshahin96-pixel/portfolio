@@ -38,7 +38,7 @@ export default function CaseStudiesPage() {
       .catch((err) => console.error("Error loading case studies:", err));
   }, []);
 
-  const categories = ["All", "E-Commerce Fashion", "B2B Lead Generation", "App Growth & Installs"];
+  const categories = ["All", ...Array.from(new Set(content.caseStudies.map((c) => c.category)))];
 
   const filteredStudies =
     activeFilter === "All"
@@ -66,41 +66,41 @@ export default function CaseStudiesPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10">
-            Real data from real clients in Bangladesh and worldwide. Discover how we combined fast mobile landing pages, scroll-stopping video creatives, and server-side tracking to achieve record ROAS.
+            Real campaigns, real numbers. Every result below is taken from the ad account — problem, strategy, execution and outcome, with the period shown. No invented metrics.
           </p>
 
           {/* Quick Metrics Bar */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-6 bg-white rounded-2xl border border-slate-200/90 shadow-sm max-w-3xl mx-auto mb-12">
             <div>
               <div className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">
-                {content.profile.adSpend}
+                139
               </div>
               <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">
-                Ad Spend Managed
+                Tracked Purchases (90 Days)
               </div>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-black text-blue-600 font-mono">
-                {content.profile.averageRoas}
+                6.17x
               </div>
               <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">
-                Average ROAS
+                Best Campaign ROAS
               </div>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-black text-slate-900 font-mono">
-                {content.profile.projectsCount}
+                11
               </div>
               <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">
-                Completed Funnels
+                Live Client Brands
               </div>
             </div>
             <div>
               <div className="text-2xl sm:text-3xl font-black text-emerald-600 font-mono">
-                {content.profile.satisfactionRate}
+                1,859
               </div>
               <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">
-                Client Retention
+                Messenger Conversations
               </div>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function CaseStudiesPage() {
                   </div>
                   <div className="absolute top-4 right-4 bg-slate-900/80 backdrop-blur-md text-emerald-400 text-[10px] font-mono font-bold px-2.5 py-1 rounded-md border border-slate-700 flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Verified ROI
+                    Verified Result
                   </div>
                 </div>
 
@@ -221,6 +221,8 @@ export default function CaseStudiesPage() {
         </div>
       </section>
 
+      <p className="pb-16 text-center text-xs text-slate-400 px-4">Past campaign results do not guarantee future performance. Results vary by product, budget and market.</p>
+
       {/* The 4-Pillar Scaled Methodology Section */}
       <section className="py-24 bg-white border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -243,7 +245,7 @@ export default function CaseStudiesPage() {
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">High-Speed Mobile Landing Page</h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                Sub-second load speed with a simplified 1-click Cash on Delivery (COD) form that prevents checkout abandonment.
+                Fast mobile pages with a simple Cash on Delivery (COD) order form that reduces checkout abandonment.
               </p>
             </div>
 
@@ -273,7 +275,7 @@ export default function CaseStudiesPage() {
               </div>
               <h3 className="text-lg font-bold text-slate-900 mb-2">Automated Order Recovery & Scaling</h3>
               <p className="text-slate-600 text-xs leading-relaxed">
-                Instant SMS and WhatsApp order confirmations that reduce Cash on Delivery return (RTO) rates to under 6%.
+                SMS and WhatsApp order confirmation and follow-up that recover orders and reduce Cash on Delivery returns.
               </p>
             </div>
           </div>

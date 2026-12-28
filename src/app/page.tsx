@@ -527,7 +527,7 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {content.caseStudies.map((study) => (
                 <article key={study.id} className="card-premium group flex flex-col overflow-hidden">
                   <button

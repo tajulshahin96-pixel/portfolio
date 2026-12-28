@@ -159,20 +159,20 @@ export default function CaseStudyDetailPage({
             </div>
 
             <div className="border-r border-slate-100 pr-4">
-              <div className="text-3xl sm:text-4xl font-black text-emerald-600 font-mono">
-                98.8%
+              <div className="text-xl sm:text-2xl font-black text-emerald-600">
+                {cs.period || "Recent"}
               </div>
               <div className="text-xs uppercase font-bold text-slate-500 mt-1">
-                Tracking Accuracy
+                Campaign Period
               </div>
             </div>
 
             <div>
-              <div className="text-3xl sm:text-4xl font-black text-indigo-600 font-mono">
-                &lt; 0.9s
+              <div className="text-xl sm:text-2xl font-black text-indigo-600">
+                {cs.category}
               </div>
               <div className="text-xs uppercase font-bold text-slate-500 mt-1">
-                Mobile Load Speed
+                Industry
               </div>
             </div>
           </div>
@@ -193,7 +193,7 @@ export default function CaseStudyDetailPage({
                   Full Funnel Case Study
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black">
-                  Website Development + Paid Ads Architecture
+                  Problem, Strategy, Execution, Result
                 </h3>
               </div>
             </div>
@@ -212,30 +212,20 @@ export default function CaseStudyDetailPage({
                     The Challenge
                   </span>
                   <h2 className="text-2xl font-black text-slate-900">
-                    What Was Broken Before Tazul Stepped In
+                    The Problem We Had to Solve
                   </h2>
                 </div>
               </div>
 
               <p className="text-slate-600 leading-relaxed text-base mb-6">
-                {cs.fullDetails ||
-                  "The business was facing severe ad fatigue, rising customer acquisition costs (CAC), and unstable day-to-day conversion rates. Most of their ad traffic was directed either to a slow, unoptimized Facebook inbox or a multi-step checkout website that took over 6 seconds to load on mobile 4G networks. Consequently, over 70% of potential buyers bounced before even viewing the product details."}
+                {cs.problem || cs.fullDetails}
               </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100 text-xs text-slate-600">
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                  <span className="font-bold text-red-600 block mb-1">High Bounce Rate</span>
-                  68% mobile shoppers leaving due to slow WordPress plugins and complex multi-page checkouts.
+              {cs.strategy && (
+                <div className="pt-4 border-t border-slate-100">
+                  <span className="text-xs font-mono font-bold text-blue-600 uppercase tracking-wider block mb-2">The Strategy</span>
+                  <p className="text-slate-600 leading-relaxed text-base">{cs.strategy}</p>
                 </div>
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                  <span className="font-bold text-red-600 block mb-1">Ad Fatigue & Low CTR</span>
-                  Static banners resulting in under 1.1% CTR and rising Cost-Per-Click (CPC).
-                </div>
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200/70">
-                  <span className="font-bold text-red-600 block mb-1">iOS 14 Tracking Loss</span>
-                  Missing over 35% of purchase events due to relying solely on browser-side pixels.
-                </div>
-              </div>
+              )}
             </div>
 
             {/* Section 2: The Solution - Website to Ads Integration */}
@@ -249,91 +239,37 @@ export default function CaseStudyDetailPage({
                     The Strategy
                   </span>
                   <h2 className="text-2xl font-black text-slate-900">
-                    The Complete &quot;Website to Ads&quot; Execution
+                    How We Executed
                   </h2>
                 </div>
               </div>
 
-              <div className="space-y-8">
-                {/* Pillar 1 */}
-                <div className="flex gap-5 items-start">
-                  <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center font-bold shrink-0">
-                    <Smartphone className="w-5 h-5" />
+              <div className="space-y-4">
+                {(cs.execution && cs.execution.length > 0 ? cs.execution : cs.deliverables || []).map((item, idx) => (
+                  <div key={idx} className="flex gap-4 items-start p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+                    <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold shrink-0">{idx + 1}</div>
+                    <p className="text-slate-700 text-sm leading-relaxed font-medium">{item}</p>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-slate-900 mb-1">
-                      1. Custom High-Speed Cash on Delivery (COD) Landing Page
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-3">
-                      We developed a lightweight, single-page checkout funnel with zero unnecessary scripts. The page loads in under 0.8 seconds on 3G/4G networks across Bangladesh and includes an instant 1-click Cash on Delivery order form with automated phone number validation.
-                    </p>
-                    <div className="flex flex-wrap gap-2 text-xs font-medium text-slate-700">
-                      <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
-                        1-Click COD Checkout
-                      </span>
-                      <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
-                        Sub-second Load Time
-                      </span>
-                      <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
-                        bKash / Nagad Instant Gateway
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Pillar 2 */}
-                <div className="flex gap-5 items-start">
-                  <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-700 flex items-center justify-center font-bold shrink-0">
-                    <Video className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-slate-900 mb-1">
-                      2. Scroll-Stopping Video Creatives with Bangla Native Hooks
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-3">
-                      Replaced static photo ads with high-energy 9:16 vertical video ads. Every creative was scripted around local consumer pain points, featuring unboxings, quality proof, and clear Bangla voiceovers addressing product authenticity.
-                    </p>
-                    <div className="flex flex-wrap gap-2 text-xs font-medium text-slate-700">
-                      <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
-                        3-Second Attention Hooks
-                      </span>
-                      <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
-                        Bangla Audio & Subtitles
-                      </span>
-                      <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
-                        Meta Reels & Feed Variations
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Pillar 3 */}
-                <div className="flex gap-5 items-start">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center font-bold shrink-0">
-                    <Server className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-slate-900 mb-1">
-                      3. Server-Side Meta CAPI & Google Tag Manager Tracking
-                    </h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-3">
-                      Deployed cloud server-side Conversions API (CAPI) with full event deduplication. Every purchase, checkout initiation, and lead was securely sent directly from the server to Meta, restoring 100% attribution and lowering Cost-Per-Acquisition.
-                    </p>
-                    <div className="flex flex-wrap gap-2 text-xs font-medium text-slate-700">
-                      <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
-                        Server-Side CAPI
-                      </span>
-                      <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
-                        Event Deduplication
-                      </span>
-                      <span className="px-2.5 py-1 rounded bg-slate-100 border border-slate-200">
-                        Event Match Quality (EMQ 8.8)
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
+
+            {/* Section: Result */}
+            {cs.result && (
+              <div className="bg-white p-8 sm:p-10 rounded-3xl border border-slate-200/90 shadow-sm">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
+                    <TrendingUp className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-mono font-bold text-emerald-600 uppercase tracking-wider block">The Result</span>
+                    <h2 className="text-2xl font-black text-slate-900">What the Numbers Show</h2>
+                  </div>
+                </div>
+                <p className="text-slate-600 leading-relaxed text-base mb-4">{cs.result}</p>
+                <p className="text-xs text-slate-400">Results are taken from the ad account for the period shown. Past results do not guarantee future performance — results vary by product, budget and market.</p>
+              </div>
+            )}
 
             {/* Section 3: Full Deliverables Checklist */}
             {cs.deliverables && cs.deliverables.length > 0 && (
