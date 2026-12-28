@@ -23,7 +23,8 @@ const serviceLinks = [
   { label: "Facebook & Meta Ads Expert in Bangladesh", href: "/facebook-ads-expert-bangladesh" },
   { label: "Meta Pixel & Conversions API (CAPI) Setup", href: "/meta-capi-setup" },
   { label: "COD Landing Page Design in Bangladesh", href: "/landing-page-design-bangladesh" },
-  { label: "Google Ads, Video Creatives & Order Recovery", href: "/services" },
+  { label: "Google Ads Expert in Bangladesh", href: "/google-ads-expert-bangladesh" },
+  { label: "Video Creatives & Order Recovery", href: "/services" },
 ];
 
 export default function SiteFooter({

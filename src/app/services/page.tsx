@@ -369,16 +369,22 @@ export default function ServicesPage() {
             Specialized <span className="text-blue-600">Growth Services</span>
           </h2>
           <p className="text-slate-600 text-base leading-relaxed max-w-2xl mx-auto text-center mb-12">
-            Deep-dive pages for the three services Bangladesh and global
+            Deep-dive pages for the services Bangladesh and global
             e-commerce brands hire me for most.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
                 href: "/facebook-ads-expert-bangladesh",
                 title: "Facebook Ads Expert in Bangladesh",
                 description:
                   "Meta ads management with video creatives, COD funnels and CAPI tracking for e-commerce and f-commerce brands.",
+              },
+              {
+                href: "/google-ads-expert-bangladesh",
+                title: "Google Ads Expert in Bangladesh",
+                description:
+                  "Search, Performance Max and YouTube ads with GA4/GTM conversion tracking for high-intent buyers.",
               },
               {
                 href: "/meta-capi-setup",
