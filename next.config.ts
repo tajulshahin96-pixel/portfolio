@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
+  async redirects() {
+    return [
+      { source: "/case-studies/case-1", destination: "/case-studies/fashion-door-meta-ads-roas", permanent: true },
+      { source: "/case-studies/case-2", destination: "/case-studies/limelight-studio-preset-sales", permanent: true },
+      { source: "/case-studies/case-3", destination: "/case-studies/baho-bai-messenger-conversations", permanent: true },
+    ];
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 31536000, // 1 year cache for images

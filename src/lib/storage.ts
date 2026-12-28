@@ -193,8 +193,17 @@ const CONTENT_FILE = path.join(DATA_DIR, 'content.json');
 
 function normalizePackages(content: SiteContent): SiteContent {
   const pkgs = content?.packages || [];
-  const isCurrent = pkgs.some((x) => x.id === 'seo-complete') && pkgs.every((x) => x.category);
-  return isCurrent ? content : { ...content, packages: defaultSiteContent.packages };
+  const pkgsCurrent = pkgs.some((x) => x.id === 'seo-complete') && pkgs.every((x) => x.category);
+  const cases = content?.caseStudies || [];
+  const casesCurrent =
+    cases.length > 0 &&
+    cases.every((c) => c.problem && c.result) &&
+    !cases.some((c) => /^case-\d+$/.test(c.id));
+  return {
+    ...content,
+    packages: pkgsCurrent ? pkgs : defaultSiteContent.packages,
+    caseStudies: casesCurrent ? cases : defaultSiteContent.caseStudies,
+  };
 }
 
 export async function getSiteContent(): Promise<SiteContent> {

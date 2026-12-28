@@ -18,6 +18,11 @@ export interface CaseStudyItem {
   client?: string;
   liveLink?: string;
   fullDetails?: string;
+  period?: string;
+  problem?: string;
+  strategy?: string;
+  execution?: string[];
+  result?: string;
   deliverables?: string[];
   image: string;
   metric1: { label: string; value: string };
@@ -213,60 +218,95 @@ export const defaultSiteContent: SiteContent = {
   ],
   caseStudies: [
     {
-      id: "case-1",
-      title: "Fashion & Apparel Brand Scaling",
-      category: "E-Commerce Fashion",
-      client: "Anannya Fashion & Lifestyle, Dhaka",
-      liveLink: "https://facebook.com",
-      description: "Scaled sales with 6 scroll-stopping video creatives, built a fast 1-page checkout landing page, and integrated server-side CAPI tracking.",
-      fullDetails: "The client was struggling with high customer acquisition costs and rising Facebook ad fatigue on their traditional FB page. We audited their Ad Account, rebuilt their pixel tracking with Meta Conversions API (CAPI), scripted and produced 6 user-generated video ads targeting Dhaka and divisional shoppers, and engineered a fast mobile-first order form that allowed customers to order in under 20 seconds with Cash on Delivery (COD). Within 60 days, daily orders scaled from 15 to 80+ while maintaining a 4.2x blended ROAS.",
-      deliverables: [
-        "Meta Ads Campaign Restructuring",
-        "6 High-Converting UGC Video Creatives",
-        "Fast 1-Page COD Order Landing Page",
-        "Server-Side Meta CAPI Tracking Setup",
-        "Daily Budget Optimization & Scaling"
+      id: "fashion-door-meta-ads-roas",
+      title: "Fashion Door: 6.17x ROAS From Focused Meta Sales Campaigns",
+      category: "Fashion E-Commerce",
+      client: "Fashion Door, Bangladesh",
+      period: "October 2026",
+      description: "Two purchase-focused Meta sales campaigns returned 6.17x and 5.49x ROAS on modest test budgets — proof that clear offers and purchase optimisation beat simply buying clicks.",
+      fullDetails: "Fashion Door needed profitable orders, not vanity traffic. Instead of optimising for clicks or add-to-cart actions, the campaigns were structured around the Purchase event so Meta could learn from real buyers. Two separate sales campaigns in October 2026 delivered 27 purchases at 6.17x ROAS on $44.41 spend, and 13 purchases at 5.49x ROAS on $17.12 spend.",
+      problem: "Fashion pages in Bangladesh compete in crowded feeds where cheap clicks rarely become orders. The challenge was to spend a small test budget only on people likely to buy, and to prove profitability before scaling.",
+      strategy: "Optimise for purchases, not clicks. Keep the offer and price clear in the ad, send shoppers to a simple buying path, and judge every campaign on ROAS and cost per purchase — not reach.",
+      execution: [
+        "Purchase-event Sales campaigns instead of traffic or engagement optimisation",
+        "Clear price-led ad messaging so clicks came from buyers, not browsers",
+        "Small controlled test budgets ($44.41 and $17.12) to validate before scaling",
+        "Results reviewed on ROAS and purchases, campaign by campaign",
       ],
+      result: "Campaign one: 6.17x ROAS, 27 purchases, $44.41 spend. Campaign two: 5.49x ROAS, 13 purchases, $17.12 spend. Both ran in October 2026 and are recorded in the ad account — real numbers, no estimates.",
+      deliverables: ["Meta Ads Sales Campaigns", "Purchase-Event Optimisation", "Offer & Price-Led Ad Copy", "Budget Testing & ROAS Review"],
       image: "/images/case_fashion.jpg",
-      metric1: { label: "Revenue Growth", value: "+240%" },
-      metric2: { label: "Blended ROAS", value: "4.2x" }
+      metric1: { label: "Campaign ROAS", value: "6.17x" },
+      metric2: { label: "Purchases", value: "27" }
     },
     {
-      id: "case-2",
-      title: "B2B Service & SaaS Growth",
-      category: "B2B Lead Generation",
-      client: "LeadFlow Agency & Software",
-      liveLink: "https://google.com",
-      description: "Switched from broad keywords to high-intent Google Search ads paired with a 2-step qualification quiz that filters out spam clicks.",
-      fullDetails: "The company was wasting over 65% of their ad spend on broad Google Ads clicks from students and irrelevant searchers. We implemented exact-match negative keyword filtering, restructured campaigns around high-intent decision maker queries, and built a dynamic 2-step qualification quiz that filtered out non-budget prospects before booking. Lead quality increased by 160% while reducing Cost-Per-Acquisition (CPA) by 60%.",
-      deliverables: [
-        "Google Search & Performance Max Setup",
-        "2-Step Interactive Qualification Quiz",
-        "Negative Keyword & Negative Audience Lists",
-        "Server-Side Google Ads Conversion Tracking",
-        "High-Converting Value Proposition Page"
+      id: "limelight-studio-preset-sales",
+      title: "Limelight Studio: Selling Lightroom Presets With a Website Funnel",
+      category: "Digital Product Sales",
+      client: "Limelight Studio, Dhaka",
+      liveLink: "https://limelightstudio.studio/presets.html",
+      period: "December 2026",
+      description: "A wedding photography studio's digital preset packs sold through its own website: 3.24x ROAS on website sales, plus 577 Messenger conversations from engagement campaigns.",
+      fullDetails: "Limelight Studio sells Lightroom preset packs for wedding photographers through limelightstudio.studio. The first website campaign optimised for Add to Cart, which brought cart-adders instead of buyers. The funnel was rebuilt around the Purchase event with warm retargeting audiences (video viewers and engaged followers) and a cold audience of Bangladesh wedding and event photographers. The website sales campaign recorded 3.24x ROAS with 9 purchases on $12.95 spend and 39,097 impressions, while engagement campaigns started 577 Messenger conversations from 56,450 impressions.",
+      problem: "The original campaign optimised for Add to Cart, so Meta found people who add to cart but do not pay. Checkout drop-off was the biggest leak, and the studio needed real preset sales, not just interest.",
+      strategy: "Fix the optimisation event first: rebuild as a Purchase-event Sales campaign. Combine warm custom audiences and lookalikes for retargeting, target cold wedding/event photographers by interest, and show clear prices (৳499 packs, ৳699 bundle) in the cold ad so clicks come from people ready to buy.",
+      execution: [
+        "Diagnosed Add to Cart optimisation as the root cause of weak sales",
+        "Rebuilt the campaign around the Purchase event with website tracking",
+        "Warm retargeting: video viewers, engaged followers and 1% lookalikes",
+        "Cold targeting: Bangladesh wedding/event photographers (Lightroom, Photoshop, wedding photography interests)",
+        "Price-led ad copy for cold audiences; premium caption for warm audiences",
+        "Checkout friction audit with a problem-and-solution fix list for the developer",
       ],
+      result: "Website sales campaign: 3.24x ROAS, 9 purchases, $12.95 spend, 39,097 impressions (December 2026). Engagement campaigns: 577 Messenger conversations started, 56,450 impressions. The next step is easing checkout payment so more of that demand converts.",
+      deliverables: ["Website Sales Funnel", "Purchase-Event Campaign Rebuild", "Retargeting & Lookalike Audiences", "Cold Photographer Targeting", "Checkout Friction Audit"],
       image: "/images/case_b2b.jpg",
-      metric1: { label: "Qualified Leads", value: "+160%" },
-      metric2: { label: "CPA Reduction", value: "-60%" }
+      metric1: { label: "Website Sales ROAS", value: "3.24x" },
+      metric2: { label: "Conversations", value: "577" }
     },
     {
-      id: "case-3",
-      title: "Fitness & Wellness Mobile App",
-      category: "App Growth & Installs",
-      client: "FitPulse Health & Fitness App",
-      liveLink: "https://play.google.com",
-      description: "Produced 12 user-generated TikTok/Reels ads and leveraged deep app-linking on Google App Campaigns to maximize paid trial activations.",
-      fullDetails: "To scale app installs across Southeast Asia and Bangladesh, we tested 12 vertical hook-driven short videos on Meta Reels and YouTube Shorts. We utilized deep app-linking directly to Google Play and Apple App Store, reducing install drop-off. The campaign generated over 25,000 installs at an average $2.10 Cost Per Install (CPI) with high 7-day retention.",
-      deliverables: [
-        "Meta Reels & YouTube Shorts Video Production",
-        "Google App Campaigns (UAC) Optimization",
-        "Deep App-Linking & Play Store Funnel",
-        "A/B Testing Creative Hooks & Call-to-Actions"
+      id: "baho-bai-messenger-conversations",
+      title: "BAHO BAI: 1,859 Messenger Conversations From Engagement Ads",
+      category: "Messenger Lead Generation",
+      client: "BAHO BAI, Bangladesh",
+      period: "October–November 2026",
+      description: "An engagement campaign built to start conversations at scale: 1,859 Messenger conversations and 185,417 impressions across October–November 2026.",
+      fullDetails: "For businesses that sell through Messenger, the conversation is the storefront. BAHO BAI's engagement campaign was built to start qualified chats rather than chase cheap reach. Across October–November 2026 it generated 1,859 messaging conversations from 185,417 impressions, giving the sales team a steady flow of interested customers to convert.",
+      problem: "Many Bangladesh businesses close sales in Messenger, but inconsistent inquiry flow makes revenue unpredictable. The goal was a dependable stream of conversations from genuinely interested people.",
+      strategy: "Run engagement campaigns optimised for messaging conversations, with creative that invites a reply and targeting matched to the buyer. Measure success in conversations started, not likes.",
+      execution: [
+        "Engagement campaign optimised for messaging conversations",
+        "Creative and copy written to prompt Messenger replies",
+        "Sustained delivery across October–November 2026",
+        "Performance judged on conversations and impressions",
       ],
-      image: "/images/case_fitness.jpg",
-      metric1: { label: "Installs Growth", value: "+300%" },
-      metric2: { label: "Cost Per Install", value: "$2.10" }
+      result: "1,859 Messenger conversations started and 185,417 impressions in October–November 2026 — a reliable inquiry pipeline the team could follow up and convert.",
+      deliverables: ["Meta Engagement Campaigns", "Messenger Conversation Optimisation", "Ad Creative & Copy", "Campaign Monitoring"],
+      image: "/images/case_fashion.jpg",
+      metric1: { label: "Conversations", value: "1,859" },
+      metric2: { label: "Impressions", value: "185,417" }
+    },
+    {
+      id: "nourin-fashion-zone-orders",
+      title: "Nourin Fashion Zone: Conversations That Turn Into Orders",
+      category: "Fashion E-Commerce",
+      client: "Nourin Fashion Zone, Dhaka",
+      period: "November 2026",
+      description: "Fashion campaigns combining Messenger inquiries with tracked purchases: 161 conversations, 13 tracked purchases and 25,366 impressions in November 2026.",
+      fullDetails: "Nourin Fashion Zone sells through both Messenger and tracked website orders. Campaigns were managed to bring in conversations while keeping purchase tracking in place, so results could be judged on orders as well as inquiries. In November 2026 the campaigns recorded 161 messaging conversations, 13 tracked purchases and 25,366 impressions.",
+      problem: "Fashion sellers often get inquiries that never become orders, and without purchase tracking it is impossible to know which ads actually sell. The brand needed both conversation volume and measurable orders.",
+      strategy: "Combine conversation-driving campaigns with purchase tracking, keep creative and offers fresh for a fashion audience, and review results on conversations plus tracked purchases together.",
+      execution: [
+        "Meta campaigns for Messenger conversations and sales",
+        "Purchase tracking kept in place to measure real orders",
+        "Fashion-focused creative and offer messaging",
+        "Ongoing campaign monitoring and optimisation",
+      ],
+      result: "161 Messenger conversations, 13 tracked purchases and 25,366 impressions in November 2026 — measurable demand the brand could follow up through Messenger and order confirmation.",
+      deliverables: ["Meta Ads Management", "Messenger Inquiry Campaigns", "Purchase Tracking", "Campaign Optimisation"],
+      image: "/images/case_b2b.jpg",
+      metric1: { label: "Conversations", value: "161" },
+      metric2: { label: "Tracked Purchases", value: "13" }
     }
   ]
 };
