@@ -8,6 +8,8 @@ import SiteFooter from "@/components/SiteFooter";
 import LiveClientWork from "@/components/LiveClientWork";
 import ResultsProof from "@/components/ResultsProof";
 import PricingGroups from "@/components/PricingGroups";
+import ClientWall from "@/components/ClientWall";
+import AnimatedCounter from "@/components/AnimatedCounter";
 import { SiteContent, CaseStudyItem, defaultSiteContent, resolveCaseImage } from "@/lib/types";
 import {
   ArrowRight,
@@ -283,6 +285,8 @@ export default function HomePage() {
                   </a>
                 </div>
 
+                <p className="animate-fade-up animate-fade-up-3 mt-5 text-sm font-semibold text-slate-500">Not sure what's broken? <Link href="/free-audit" className="font-extrabold text-blue-700 underline decoration-blue-200 underline-offset-4 hover:text-violet-700">Get a free ad account audit</Link> — findings first, no obligation.</p>
+
                 <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-slate-200 pt-9 text-left sm:grid-cols-4">
                   {stats.map((stat) => (
                     <div key={stat.label}>
@@ -290,7 +294,7 @@ export default function HomePage() {
                         {stat.label}
                       </dt>
                       <dd className="font-mono text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-                        {stat.value}
+                        <AnimatedCounter value={stat.value} />
                       </dd>
                     </div>
                   ))}
@@ -378,6 +382,8 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+
+        <ClientWall />
 
         {/* ================= SERVICES ================= */}
         <section className="bg-white py-20 sm:py-28" id="services">
@@ -579,7 +585,49 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* ================= FAQ ================= */}
+                {/* ================= ABOUT TEASER ================= */}
+        <section className="border-t border-slate-200 bg-slate-50 py-20 sm:py-28">
+          <div className="container-x">
+            <div className="grid items-center gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <figure className="relative mx-auto max-w-sm">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-slate-200 shadow-[0_32px_64px_-32px_rgba(11,18,38,0.35)]">
+                    <Image src="/images/tazul_shahin.png" alt="Tazul Shahin — digital marketing specialist in Dhaka, Bangladesh" fill className="object-cover object-top" unoptimized />
+                  </div>
+                  <figcaption className="mt-4 flex items-center justify-between text-sm">
+                    <span className="font-extrabold">Tazul Shahin</span>
+                    <span className="font-semibold text-slate-500">Dhaka, Bangladesh</span>
+                  </figcaption>
+                </figure>
+              </div>
+              <div className="lg:col-span-7">
+                <span className="eyebrow eyebrow-light">The Person Behind The Work</span>
+                <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl lg:leading-[1.15]">
+                  You work with me directly — <span className="text-slate-500">not an account manager.</span>
+                </h2>
+                <p className="mt-5 max-w-2xl text-base leading-relaxed text-slate-600">
+                  I&apos;m a Dhaka-based specialist for Bangladesh e-commerce and f-commerce brands. I fix the
+                  gap between clicks and confirmed orders: tracking, creative, COD checkout and WhatsApp
+                  follow-up. Every client above is live and clickable, every result carries its date, and
+                  pricing is plain USD — check the work before you pay for it.
+                </p>
+                <ul className="mt-7 grid gap-3 text-sm font-semibold text-slate-700 sm:grid-cols-2">
+                  {["Founder-led, start to finish","Real numbers with dates attached","Built for COD, bKash & WhatsApp buying","Replies personally on WhatsApp"].map((t) => (
+                    <li key={t} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />{t}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-9 flex flex-wrap gap-3.5">
+                  <Link href="/about" className="btn-primary">More About Me <ArrowRight className="h-4 w-4" /></Link>
+                  <Link href="/free-audit" className="btn-ghost-light">Get a Free Audit</Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+{/* ================= FAQ ================= */}
         <section className="bg-white py-20 sm:py-28" id="faq">
           <div className="container-x">
             <div className="grid gap-12 lg:grid-cols-12">
