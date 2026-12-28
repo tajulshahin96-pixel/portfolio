@@ -3,6 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowUpRight, Mail, MapPin, MessageSquare } from "lucide-react";
+import { LinkedinIcon, YoutubeIcon } from "@/components/BrandIcons";
+import { SOCIALS } from "@/lib/site";
 
 interface SiteFooterProps {
   phone?: string;
@@ -128,6 +130,15 @@ export default function SiteFooter({
                 <MapPin className="h-4 w-4 shrink-0 text-slate-500" />
                 {location}
               </li>
+              {SOCIALS.map((social) => (
+                <li key={social.label}>
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 transition-colors hover:text-blue-700">
+                    {social.label === "LinkedIn" ? <LinkedinIcon className="h-4 w-4 shrink-0 text-blue-600" /> : <YoutubeIcon className="h-4 w-4 shrink-0 text-blue-600" />}
+                    {social.label}
+                    <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

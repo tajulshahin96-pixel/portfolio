@@ -7,7 +7,7 @@ import SiteFooter from "@/components/SiteFooter";
 import ClientWall from "@/components/ClientWall";
 import { defaultSiteContent } from "@/lib/types";
 import { pageMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SOCIALS } from "@/lib/site";
 
 export const metadata = pageMetadata({
   title: "About Tazul Shahin — Digital Marketing Specialist in Dhaka",
@@ -43,6 +43,7 @@ export default function AboutPage() {
     url: `${SITE_URL}/about`,
     image: `${SITE_URL}/images/tazul_shahin.png`,
     address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
+    sameAs: SOCIALS.map((s) => s.href),
     knowsAbout: ["Meta Ads", "Google Ads", "Conversion Tracking", "E-commerce Marketing"],
   };
   return (
@@ -88,6 +89,11 @@ export default function AboutPage() {
                   <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
                     <MessageSquare className="h-4 w-4 text-emerald-600" /> Chat on WhatsApp
                   </a>
+                  {SOCIALS.map((social) => (
+                    <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer" className="btn-ghost-light">
+                      {social.label}
+                    </a>
+                  ))}
                 </div>
                 <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-slate-200 pt-9 sm:grid-cols-4">
                   {[
