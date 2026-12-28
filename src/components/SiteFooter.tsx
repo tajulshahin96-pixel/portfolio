@@ -20,6 +20,7 @@ const navLinks = [
   { label: "Client Case Studies & Results", href: "/case-studies" },
   { label: "About Tazul Shahin", href: "/about" },
   { label: "Free Ad Account & Funnel Audit", href: "/free-audit" },
+  { label: "Blog & Guides", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
