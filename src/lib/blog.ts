@@ -12,7 +12,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "facebook-ads-cost-bangladesh-bangla-guide",
     image: "/images/blog/facebook-ads-cost-bangladesh.jpg",
-    imageAlt: "Laptop screen showing advertising analytics dashboard with campaign cost and performance graphs",
+    imageAlt: "Bangladeshi digital marketer in Dhaka office reviewing Facebook Ads budget and campaign cost on a laptop",
     title: "বাংলাদেশে Facebook Ads-এর খরচ কত? বাজেট ঠিক করার বাস্তব গাইড",
     description: "বাংলাদেশে Facebook/Meta ads চালাতে আসলে কত বাজেট লাগে, cost per result কীভাবে হিসাব করবেন, আর ছোট বাজেটে কোন ভুলগুলো এড়াবেন — বাস্তব অভিজ্ঞতা থেকে সহজ বাংলায় গাইড।",
     lang: "bn", category: "Facebook Ads", date: "2026-12-29", readingMinutes: 7,
@@ -38,7 +38,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "meta-capi-setup-guide-deduplication-match-quality",
     image: "/images/blog/meta-capi-setup.jpg",
-    imageAlt: "Server racks with network cables in a data center representing server-side Meta CAPI tracking",
+    imageAlt: "Bangladeshi developer in a bright Sylhet office setting up Meta Conversions API server-side tracking on a laptop",
     title: "Meta CAPI Setup Guide: Deduplication and Event Match Quality Explained",
     description: "A practical Meta Conversions API (CAPI) guide for e-commerce: browser vs server events, event_id deduplication, Event Match Quality, and when Purchase should actually fire.",
     lang: "en", category: "Tracking & CAPI", date: "2026-12-29", readingMinutes: 8,
@@ -65,7 +65,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "cod-order-cancel-komano-upay-bangla",
     image: "/images/blog/cod-order-delivery.jpg",
-    imageAlt: "Delivery person handing a parcel box to a customer at the door for a cash on delivery order",
+    imageAlt: "Delivery rider handing a cash on delivery parcel to a customer at the doorstep",
     title: "COD অর্ডার ক্যানসেল কমানোর উপায়: অর্ডার থেকে ডেলিভারি পর্যন্ত গাইড",
     description: "বাংলাদেশের COD e-commerce-এ অর্ডার ক্যানসেল আর রিটার্ন কমানোর বাস্তব উপায় — অর্ডার ফর্ম, confirmation call, WhatsApp/SMS follow-up আর landing page-এর ভুলগুলো সহ।",
     lang: "bn", category: "COD E-commerce", date: "2026-12-29", readingMinutes: 7,

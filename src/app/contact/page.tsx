@@ -364,7 +364,7 @@ export default function ContactPage() {
                           <option value="Enterprise & Custom Web Application ($1,000 one-time)">Enterprise & Custom Web Application ($1,000 one-time)</option>
                           <option value="Standard Ads Management (based on ad spend)">Standard Ads Management (based on ad spend)</option>
                           <option value="Premium Complete Marketing Management ($167 / month)">Premium Complete Marketing Management ($167 / month)</option>
-                          <option value="Complete SEO Growth & Optimization ($333 / month)">Complete SEO Growth & Optimization ($333 / month)</option>
+                          <option value="Complete SEO Growth & Optimization ($250 / month)">Complete SEO Growth & Optimization ($250 / month)</option>
                           <option value="Custom Consultation / BM Audit">
                             Custom Consultation / BM Audit
                           </option>
