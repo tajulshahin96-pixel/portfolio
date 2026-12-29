@@ -499,7 +499,7 @@ export default function HomePage() {
                 <span className="text-gradient-light">your stage</span>
               </h2>
               <p className="mt-4 text-base leading-relaxed text-slate-600">
-                Clear USD pricing: websites $200–$1,000 one-time, ads management from ad-spend-based pricing or $167/month, SEO $333/month. Not sure which one? Start with the free audit.
+                Clear USD pricing: websites $200–$1,000 one-time, ads management from ad-spend-based pricing or $167/month, SEO $250/month. Not sure which one? Start with the free audit.
               </p>
             </div>
 

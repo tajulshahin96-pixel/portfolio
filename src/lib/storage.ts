@@ -199,9 +199,12 @@ function normalizePackages(content: SiteContent): SiteContent {
     cases.length > 0 &&
     cases.every((c) => c.problem && c.result) &&
     !cases.some((c) => /^case-\d+$/.test(c.id));
+  const pricedPkgs = (pkgsCurrent ? pkgs : defaultSiteContent.packages).map((x) =>
+    x.id === 'seo-complete' ? { ...x, price: '$250' } : x
+  );
   return {
     ...content,
-    packages: pkgsCurrent ? pkgs : defaultSiteContent.packages,
+    packages: pricedPkgs,
     caseStudies: casesCurrent ? cases : defaultSiteContent.caseStudies,
   };
 }

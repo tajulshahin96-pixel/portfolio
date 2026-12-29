@@ -197,7 +197,7 @@ export const defaultSiteContent: SiteContent = {
       id: "seo-complete",
       category: "seo",
       name: "Complete SEO Growth & Optimization",
-      price: "$333",
+      price: "$250",
       period: "/ month",
       badge: "Monthly Service",
       description: "Complete monthly SEO service to grow your Google visibility, traffic and sales month after month.",

@@ -49,7 +49,7 @@ export default function PackagesPage() {
     },
     {
       q: "How much do you charge for ads management and SEO?",
-      a: "Standard Ads Management is priced based on your actual advertising spend, paid according to the applicable USD exchange rate, with no fixed monthly management fee. Premium Complete Marketing Management is $167/month. Complete SEO Growth & Optimization is $333/month. The advertising budget itself is always separate.",
+      a: "Standard Ads Management is priced based on your actual advertising spend, paid according to the applicable USD exchange rate, with no fixed monthly management fee. Premium Complete Marketing Management is $167/month. Complete SEO Growth & Optimization is $250/month. The advertising budget itself is always separate.",
     },
     {
       q: "Do I need to pay for ad spend separately?",
@@ -90,7 +90,7 @@ export default function PackagesPage() {
           </h1>
 
           <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10">
-            Websites from $200 to $1,000 one-time. Ads management based on ad spend, or Premium complete management at $167/month. Complete SEO at $333/month. All prices in US Dollars.
+            Websites from $200 to $1,000 one-time. Ads management based on ad spend, or Premium complete management at $167/month. Complete SEO at $250/month. All prices in US Dollars.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
