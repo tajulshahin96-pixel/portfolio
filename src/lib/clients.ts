@@ -6,14 +6,17 @@ export interface ClientWork {
   website?: string;
   facebook?: string;
   status: "Active Client" | "Live Project";
+  logo: string;
 }
 
-// Real client work shared by Tazul Shahin (2026-12-27). Website and page
+// Real client work shared by Tazul Shahin (2026-12-27). Logos are each
+// client's own brand logo from their live website or official Facebook page. Website and page
 // names verified from the live sites/pages. No results are claimed here;
 // add a `result` only when the client has approved sharing real numbers.
 export const clientWork: ClientWork[] = [
   {
     name: "Limelight Studio",
+    logo: "/images/clients/limelight-studio.png",
     category: "Wedding Photography & Cinematography, Dhaka",
     description:
       "Wedding photography and cinematography studio in Baridhara DOHS, Dhaka. Website and Facebook presence built to turn profile visits into package bookings.",
@@ -24,6 +27,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Chef Decor BD",
+    logo: "/images/clients/chef-decor-bd.png",
     category: "Kitchen Products E-commerce, Bangladesh",
     description:
       "Kitchen product brand selling through a COD landing page funnel, with Facebook page marketing driving orders.",
@@ -34,6 +38,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Munshi Point",
+    logo: "/images/clients/munshi-point.png",
     category: "E-commerce Store, Dhaka",
     description:
       "Online store for quality products at competitive prices, supported by Facebook page marketing.",
@@ -44,6 +49,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Ai Batah Express — MASSORA",
+    logo: "/images/clients/ai-batah-express.png",
     category: "Health Supplement, Bangladesh",
     description:
       "Product landing page for the MASSORA weight-gain supplement with cash-on-delivery ordering for Bangladesh customers.",
@@ -53,6 +59,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Veloura Fashion",
+    logo: "/images/clients/veloura-fashion.png",
     category: "Fashion Brand, Bangladesh",
     description:
       "Fashion brand growing through Facebook page marketing and ad campaigns.",
@@ -62,6 +69,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Nourin Fashion Zone",
+    logo: "/images/clients/nourin-fashion-zone.png",
     category: "Fashion Brand, Dhaka",
     description:
       "Dhaka fashion brand promoted through Facebook page marketing and ad campaigns.",
@@ -71,6 +79,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Euro Cleaning",
+    logo: "/images/clients/euro-cleaning.png",
     category: "Cleaning Service, Bangladesh",
     description:
       "Cleaning service brand acquiring customers through Facebook page marketing.",
@@ -80,6 +89,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Chakri Hub",
+    logo: "/images/clients/chakri-hub.png",
     category: "Job Portal, Bangladesh",
     description:
       "Job portal sharing the latest job circulars and hiring updates for freshers and professionals in Bangladesh.",
@@ -89,6 +99,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Bangla Career",
+    logo: "/images/clients/bangla-career.png",
     category: "Job Circular Website, Bangladesh",
     description:
       "Job information website publishing government, bank, NGO and private job circulars with practical application guidance for Bangladesh job seekers.",
@@ -98,6 +109,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Food For Health",
+    logo: "/images/clients/food-for-health.svg",
     category: "Community Health Organization, Milwaukee, USA",
     description:
       "Milwaukee community-based organization creating equitable access to healthy lives through medically tailored meals for underserved populations.",
@@ -107,6 +119,7 @@ export const clientWork: ClientWork[] = [
   },
   {
     name: "Index Sales Center",
+    logo: "/images/clients/index-sales-center.png",
     category: "Health Products E-commerce, Bangladesh",
     description:
       "Online store selling health and wellness products in Bangladesh with home delivery and secure payment.",

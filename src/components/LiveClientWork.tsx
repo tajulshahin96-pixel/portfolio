@@ -2,40 +2,31 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Globe } from "lucide-react";
 import { clientWork, ClientWork } from "@/lib/clients";
 
-function initials(name: string) {
-  return name
-    .replace(/[^A-Za-z ]/g, "")
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
-}
-
 export function ClientCard({ client }: { client: ClientWork }) {
   return (
     <article className="card-premium group flex flex-col gap-5 p-6 sm:p-7">
       <div className="flex items-start justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3.5">
-          <span className="ring-conic flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl p-[2px]">
-            <span className="flex h-full w-full items-center justify-center rounded-[14px] bg-[#0b1226] text-sm font-black tracking-tight text-white">
-              {initials(client.name)}
-            </span>
-          </span>
-          <div className="min-w-0">
-            <h3 className="font-extrabold leading-tight tracking-tight text-slate-900">
-              {client.name}
-            </h3>
-            <p className="mt-1 text-xs font-semibold leading-snug text-slate-500">
-              {client.category}
-            </p>
-          </div>
-        </div>
+        <span className="flex h-[4.5rem] w-40 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white px-3 py-2">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={client.logo}
+            alt={`${client.name} logo`}
+            className="max-h-full max-w-full object-contain"
+            loading="lazy"
+          />
+        </span>
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-emerald-700">
           <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse-dot" />
           {client.status}
         </span>
+      </div>
+      <div>
+        <h3 className="text-lg font-extrabold leading-tight tracking-tight text-slate-900">
+          {client.name}
+        </h3>
+        <p className="mt-1 text-xs font-semibold leading-snug text-slate-500">
+          {client.category}
+        </p>
       </div>
 
       <p className="text-sm leading-relaxed text-slate-600">{client.description}</p>
@@ -95,8 +86,8 @@ export default function LiveClientWork({ limit }: { limit?: number }) {
               Brands I work with <span className="text-gradient-light">right now</span>
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              No stock screenshots, no borrowed logos. These are real businesses with live
-              websites and Facebook pages — click through and verify the work yourself.
+              Real brands with their own logos, live websites and Facebook pages — click
+              through and verify the work yourself.
             </p>
           </div>
           {limit && (
