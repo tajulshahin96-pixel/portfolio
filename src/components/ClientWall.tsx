@@ -22,7 +22,7 @@ export default function ClientWall() {
               Real brands. <span className="text-blue-700">Live right now.</span>
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-slate-600">
-              No borrowed logos — every name below links to the live website or page I work on. Click and verify.
+              Every brand below links to the live website or page I work on. Click and verify.
             </p>
           </div>
           <Link href="/clients" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-extrabold text-blue-700 hover:text-blue-800">
@@ -34,6 +34,10 @@ export default function ClientWall() {
             const href = c.website || c.facebook;
             const inner = (
               <>
+                <span className="mb-3 flex h-12 items-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.logo} alt={`${c.name} logo`} className="max-h-12 max-w-[9rem] object-contain object-left" loading="lazy" />
+                </span>
                 <span className={`text-base text-slate-800 transition-colors group-hover:text-blue-700 sm:text-lg ${styles[i % styles.length]}`}>
                   {c.name.replace(" — MASSORA", "")}
                 </span>

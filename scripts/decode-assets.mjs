@@ -15,6 +15,17 @@ const mapping = {
   "case-fashion.jpg.b64": "public/images/case_fashion.jpg",
   "case-b2b.jpg.b64": "public/images/case_b2b.jpg",
   "case-fitness.jpg.b64": "public/images/case_fitness.jpg",
+  "client-limelight-studio.png.b64": "public/images/clients/limelight-studio.png",
+  "client-chef-decor-bd.png.b64": "public/images/clients/chef-decor-bd.png",
+  "client-munshi-point.png.b64": "public/images/clients/munshi-point.png",
+  "client-ai-batah-express.png.b64": "public/images/clients/ai-batah-express.png",
+  "client-veloura-fashion.png.b64": "public/images/clients/veloura-fashion.png",
+  "client-nourin-fashion-zone.png.b64": "public/images/clients/nourin-fashion-zone.png",
+  "client-euro-cleaning.png.b64": "public/images/clients/euro-cleaning.png",
+  "client-chakri-hub.png.b64": "public/images/clients/chakri-hub.png",
+  "client-bangla-career.png.b64": "public/images/clients/bangla-career.png",
+  "client-food-for-health.svg.b64": "public/images/clients/food-for-health.svg",
+  "client-index-sales-center.png.b64": "public/images/clients/index-sales-center.png",
 };
 
 for (const [src, dest] of Object.entries(mapping)) {
