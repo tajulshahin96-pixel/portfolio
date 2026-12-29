@@ -161,6 +161,10 @@ export default function SiteFooter({
             <Link href="/contact" className="transition-colors hover:text-blue-700">
               Contact
             </Link>
+            <span aria-hidden>·</span>
+            <Link href="/privacy-policy" className="transition-colors hover:text-blue-700">
+              Privacy Policy
+            </Link>
           </div>
         </div>
       </div>
