@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -31,7 +32,11 @@ export default function BlogPage() {
           </p>
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {blogPosts.map((post) => (
-              <article key={post.slug} className="flex flex-col rounded-3xl border border-slate-200 bg-white p-7 shadow-sm">
+              <article key={post.slug} className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <Link href={`/blog/${post.slug}`} aria-label={post.title}>
+                  <Image src={post.image} alt={post.imageAlt} width={1200} height={675} className="aspect-[16/9] w-full object-cover" />
+                </Link>
+                <div className="flex flex-1 flex-col p-7">
                 <div className="flex items-center gap-3 text-xs font-bold uppercase tracking-wide text-blue-700">
                   <span>{post.category}</span>
                   <span className="text-slate-400">{post.lang === "bn" ? "বাংলা" : "English"}</span>
@@ -46,6 +51,7 @@ export default function BlogPage() {
                 <Link href={`/blog/${post.slug}`} className="mt-4 inline-flex items-center gap-1.5 text-sm font-extrabold text-blue-700 hover:text-blue-800">
                   Read guide <ArrowRight className="h-4 w-4" />
                 </Link>
+                </div>
               </article>
             ))}
           </div>
