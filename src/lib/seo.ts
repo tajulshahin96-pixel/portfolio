@@ -6,6 +6,7 @@ interface PageMetadataOptions {
   description: string;
   path: string;
   keywords?: string[];
+  image?: { url: string; alt: string };
 }
 
 /**
@@ -18,6 +19,7 @@ export function pageMetadata({
   description,
   path,
   keywords,
+  image,
 }: PageMetadataOptions): Metadata {
   const socialTitle =
     typeof title === "string" ? `${title} | ${SITE_NAME}` : title.absolute;
@@ -36,19 +38,21 @@ export function pageMetadata({
       title: socialTitle,
       description,
       images: [
-        {
-          url: "/images/tazul_shahin.png",
-          width: 800,
-          height: 1000,
-          alt: "Tazul Shahin - Digital Marketing Expert in Bangladesh",
-        },
+        image
+          ? { url: image.url, width: 1200, height: 675, alt: image.alt }
+          : {
+              url: "/images/tazul_shahin.png",
+              width: 800,
+              height: 1000,
+              alt: "Tazul Shahin - Digital Marketing Expert in Bangladesh",
+            },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: socialTitle,
       description,
-      images: ["/images/tazul_shahin.png"],
+      images: [image ? image.url : "/images/tazul_shahin.png"],
     },
   };
 }

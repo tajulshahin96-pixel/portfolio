@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return {};
-  return pageMetadata({ title: post.title, description: post.description, path: `/blog/${post.slug}`, keywords: post.keywords });
+  return pageMetadata({ title: post.title, description: post.description, path: `/blog/${post.slug}`, keywords: post.keywords, image: { url: post.image, alt: post.imageAlt } });
 }
 
 export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -33,7 +34,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       datePublished: post.date, dateModified: post.date,
       author: { "@type": "Person", name: "TAZUL SHAHIN", url: `${SITE_URL}/about` },
       publisher: { "@type": "Person", name: "TAZUL SHAHIN", url: SITE_URL },
-      mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+      mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`, image: `${SITE_URL}${post.image}`,
     },
     {
       "@context": "https://schema.org", "@type": "FAQPage",
@@ -53,6 +54,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="mt-5 text-sm font-semibold text-slate-500">
               By <Link href="/about" className="text-blue-700 hover:text-blue-800">TAZUL SHAHIN</Link> · {post.date} · {post.readingMinutes} min read
             </p>
+            <figure className="mt-10 overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+              <Image src={post.image} alt={post.imageAlt} width={1200} height={675} priority className="aspect-[16/9] w-full object-cover" />
+            </figure>
             <p className="mt-8 text-lg leading-relaxed text-slate-700">{post.intro}</p>
             {post.sections.map((section) => (
               <section key={section.heading} className="mt-12">

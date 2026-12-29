@@ -26,6 +26,9 @@ const mapping = {
   "client-bangla-career.png.b64": "public/images/clients/bangla-career.png",
   "client-food-for-health.svg.b64": "public/images/clients/food-for-health.svg",
   "client-index-sales-center.png.b64": "public/images/clients/index-sales-center.png",
+  "blog-facebook-ads-cost.jpg.b64": "public/images/blog/facebook-ads-cost-bangladesh.jpg",
+  "blog-meta-capi.jpg.b64": "public/images/blog/meta-capi-setup.jpg",
+  "blog-cod-delivery.jpg.b64": "public/images/blog/cod-order-delivery.jpg",
 };
 
 for (const [src, dest] of Object.entries(mapping)) {
