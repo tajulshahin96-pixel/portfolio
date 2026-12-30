@@ -29,6 +29,7 @@ const mapping = {
   "blog-facebook-ads-cost.jpg.b64": "public/images/blog/facebook-ads-cost-bangladesh.jpg",
   "blog-meta-capi.jpg.b64": "public/images/blog/meta-capi-setup.jpg",
   "blog-cod-delivery.jpg.b64": "public/images/blog/cod-order-delivery.jpg",
+  "blog-creative-targeting.jpg.b64": "public/images/blog/facebook-ads-creative-targeting.jpg",
 };
 
 for (const [src, dest] of Object.entries(mapping)) {

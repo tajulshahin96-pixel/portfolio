@@ -10,7 +10,7 @@ import { blogPosts } from "@/lib/blog";
 
 export const metadata = pageMetadata({
   title: "Blog — Facebook Ads, CAPI & COD E-commerce Guides",
-  description: "Practical Bangla and English guides by TAZUL SHAHIN on Facebook ads cost in Bangladesh, Meta CAPI tracking, and reducing COD order cancellations.",
+  description: "Practical Bangla and English guides by TAZUL SHAHIN on Facebook ads cost and ad creative targeting in Bangladesh, Meta CAPI tracking, and reducing COD order cancellations.",
   path: "/blog",
   keywords: ["facebook ads bangladesh blog", "meta capi guide", "cod ecommerce bangladesh"],
 });
