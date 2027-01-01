@@ -34,7 +34,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       datePublished: post.date, dateModified: post.date,
       author: { "@type": "Person", name: "TAZUL SHAHIN", url: `${SITE_URL}/about` },
       publisher: { "@type": "Person", name: "TAZUL SHAHIN", url: SITE_URL },
-      mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`, image: `${SITE_URL}${post.image}`,
+      mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`, image: post.image.startsWith("http") ? post.image : `${SITE_URL}${post.image}`,
     },
     {
       "@context": "https://schema.org", "@type": "FAQPage",
